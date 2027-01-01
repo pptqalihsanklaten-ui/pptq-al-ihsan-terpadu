@@ -142,6 +142,8 @@ async function rpc(fn,args){
   body:JSON.stringify(args)});
  if(!r.ok)throw new Error(await r.text());
  const t=await r.text();return t?JSON.parse(t):null}
+function bridgeSend(s){try{if(window.Kodular)window.Kodular.setWebViewString(s)}catch(e){}
+ try{if(window.AppInventor)window.AppInventor.setWebViewString(s)}catch(e){}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function seed(){return{
  santri:[
@@ -235,9 +237,9 @@ function header(title,sub,back){const un=myNotifs().filter(n=>!n.read).length;
 function initials(n){return n.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase()}
 /* ===== LOGIN ===== */
 function viewLogin(skipRestore){if(!skipRestore){try{const sv=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
- if(sv&&sv.role==="admin"){session={role:"admin"};viewSantri();refreshFromServer();return}
+ if(sv&&sv.role==="admin"){session={role:"admin"};bridgeSend("ADMIN");viewSantri();refreshFromServer();return}
  if(sv&&sv.role==="wali"){const w=DB.walicodes.find(x=>x.code===sv.code);
-  if(w){session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};viewSantri();refreshFromServer();return}}}catch(e){}}
+  if(w){session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};bridgeSend(w.code);viewSantri();refreshFromServer();return}}}catch(e){}}
  session=null;app.innerHTML=
  '<div class="login"><div class="brand"><div class="b1 serif">PPTQ AL IHSAN</div><div class="b2 serif">Terpadu</div><div class="b3">— KLATEN —</div></div>'+
  '<div class="masuk"><b>Masuk ke Aplikasi</b><div>Pilih cara masuk di bawah ini</div></div>'+
@@ -245,13 +247,13 @@ function viewLogin(skipRestore){if(!skipRestore){try{const sv=JSON.parse(localSt
  '<button class="loginCard '+(loginMode==="admin"?"sel":"")+'" onclick="pickLogin(\'admin\')"><div class="licon">🛡️</div><h3>Admin</h3><p>Pengurus pondok, kelola santri, setoran, sangu, dan penilaian.</p><span class="btn">Login Admin</span></button>'+
  '<button class="loginCard '+(loginMode==="wali"?"sel":"")+'" onclick="pickLogin(\'wali\')"><div class="licon gold">👨‍👩‍👧</div><h3>Login Wali Santri</h3><p>Masukkan kode wali dari admin, contoh WALI-001.</p><span class="btn gold">Login Wali</span></button></div>'+
  (loginMode?'<div class="loginForm"><label>'+(loginMode==="admin"?"Password Admin":"Kode Wali")+'</label><input id="loginInput" type="'+(loginMode==="admin"?"password":"text")+'" placeholder="'+(loginMode==="admin"?"Masukkan password admin":"Contoh: WALI-001")+'" onkeydown="if(event.key===\'Enter\')doLogin()"><button class="btn '+(loginMode==="wali"?"gold":"")+' full mt" onclick="doLogin()">Masuk</button></div>':"")+
- '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah<br>Versi index 2027.01.01-7</div></div>';
+ '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah<br>Versi index 2027.01.01-8</div></div>';
  const i=$("#loginInput");if(i)i.focus()}
 function pickLogin(m){loginMode=m;viewLogin()}
 async function doLogin(){const v=$("#loginInput").value.trim();
  if(loginMode==="admin"){
   if(v!=="berkah123")return toast("Password admin salah");
-  session={role:"admin"};localStorage.setItem(SESSION_KEY,JSON.stringify({role:"admin"}));
+  session={role:"admin"};localStorage.setItem(SESSION_KEY,JSON.stringify({role:"admin"}));bridgeSend("ADMIN");
   toast("Selamat datang, Admin");viewSantri();refreshFromServer();return}
  toast("Memeriksa kode wali...");
  try{
@@ -259,15 +261,15 @@ async function doLogin(){const v=$("#loginInput").value.trim();
   if(d&&Array.isArray(d.santri)&&d.walicodes&&d.walicodes.length){
    adoptServerData(d);const w=DB.walicodes[0];
    session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};
-   localStorage.setItem(SESSION_KEY,JSON.stringify({role:"wali",code:w.code}));
+   localStorage.setItem(SESSION_KEY,JSON.stringify({role:"wali",code:w.code}));bridgeSend(w.code);
    toast("Selamat datang, "+w.name);viewSantri();return}
  }catch(e){toast("Gagal terhubung Supabase: "+String(e.message||e).slice(0,80))}
  const w=DB.walicodes.find(x=>x.code.toUpperCase()===v.toUpperCase());
  if(!w)return toast("Kode wali tidak ditemukan");
  session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};
- localStorage.setItem(SESSION_KEY,JSON.stringify({role:"wali",code:w.code}));
+ localStorage.setItem(SESSION_KEY,JSON.stringify({role:"wali",code:w.code}));bridgeSend(w.code);
  toast("Selamat datang, "+w.name);viewSantri();refreshFromServer()}
-function logout(){loginMode=null;localStorage.removeItem(SESSION_KEY);viewLogin(true)}
+function logout(){loginMode=null;localStorage.removeItem(SESSION_KEY);bridgeSend("LOGOUT");viewLogin(true)}
 /* ===== SANTRI ===== */
 function viewSantri(q=""){const list=mySantri().filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));
  app.innerHTML=header("PPTQ Al Ihsan Terpadu",(isAdmin()?"Mode Admin":"Mode Wali • "+session.name))+
