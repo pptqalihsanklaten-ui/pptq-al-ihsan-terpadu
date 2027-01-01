@@ -247,7 +247,7 @@ function viewLogin(skipRestore){if(!skipRestore){try{const sv=JSON.parse(localSt
  '<button class="loginCard '+(loginMode==="admin"?"sel":"")+'" onclick="pickLogin(\'admin\')"><div class="licon">🛡️</div><h3>Admin</h3><p>Pengurus pondok, kelola santri, setoran, sangu, dan penilaian.</p><span class="btn">Login Admin</span></button>'+
  '<button class="loginCard '+(loginMode==="wali"?"sel":"")+'" onclick="pickLogin(\'wali\')"><div class="licon gold">👨‍👩‍👧</div><h3>Login Wali Santri</h3><p>Masukkan kode wali dari admin, contoh WALI-001.</p><span class="btn gold">Login Wali</span></button></div>'+
  (loginMode?'<div class="loginForm"><label>'+(loginMode==="admin"?"Password Admin":"Kode Wali")+'</label><input id="loginInput" type="'+(loginMode==="admin"?"password":"text")+'" placeholder="'+(loginMode==="admin"?"Masukkan password admin":"Contoh: WALI-001")+'" onkeydown="if(event.key===\'Enter\')doLogin()"><button class="btn '+(loginMode==="wali"?"gold":"")+' full mt" onclick="doLogin()">Masuk</button></div>':"")+
- '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah<br>Versi index 2027.01.01-8</div></div>';
+ '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah<br>Versi index 2027.01.01-9</div></div>';
  const i=$("#loginInput");if(i)i.focus()}
 function pickLogin(m){loginMode=m;viewLogin()}
 async function doLogin(){const v=$("#loginInput").value.trim();
@@ -271,9 +271,35 @@ async function doLogin(){const v=$("#loginInput").value.trim();
  toast("Selamat datang, "+w.name);viewSantri();refreshFromServer()}
 function logout(){loginMode=null;localStorage.removeItem(SESSION_KEY);bridgeSend("LOGOUT");viewLogin(true)}
 /* ===== SANTRI ===== */
+
+function totalKas(){return DB.sangu.filter(x=>x.jenis==="Bayar Kas").reduce((t,x)=>t+(x.nominal||0),0)}
+function totalSyahriah(){return DB.sangu.filter(x=>x.jenis==="Syahriah").reduce((t,x)=>t+(x.nominal||0),0)}
+function totalUangSantri(){return DB.santri.reduce((t,s)=>t+saldo(s.id),0)}
+function adminHome(){if(!isAdmin())return "";
+ const kas=totalKas(),syah=totalSyahriah();
+ return '<div class="saldo"><div class="lab">TOTAL UANG SANTRI</div><div class="amt">'+rp(totalUangSantri())+'</div><div class="small" style="color:#fff8e6;opacity:.85">Jumlah sisa sangu '+DB.santri.length+' santri</div></div>'
+ +'<div class="grid">'
+ +'<button class="block" onclick="viewPenampungan(\'kas\')"><div class="bicon" style="background:#f6ead0">🧾</div><b>Penampungan Kas</b><span>'+rp(kas)+'</span><span>Kebutuhan pondok '+rp(kas/2)+'</span><span>Dana piknik '+rp(kas/2)+'</span></button>'
+ +'<button class="block" onclick="viewPenampungan(\'syahriah\')"><div class="bicon" style="background:#e7f2ea">🎓</div><b>Penampungan Syahriah</b><span>'+rp(syah)+'</span><span>Total Syahriah terkumpul</span></button>'
+ +'</div>'
+ +'<div class="row mb" style="margin-top:6px"><h2 class="sec grow" style="margin:0">Kategori Halaman</h2><button class="btn soft" onclick="editBlok=!editBlok;viewSantri()">'+(editBlok?"Selesai":"✏️ Edit Blok")+'</button></div>'
+ +'<div class="grid">'+DB.blocks.map((b,i)=>'<button class="block" style="animation-delay:'+(i*0.04)+'s" onclick="openBlockHome(\''+b.key+'\')"><div class="bicon" style="background:'+esc(b.color||"#e7f2ea")+'">'+esc(b.icon)+'</div><b>'+esc(b.title)+'</b><span>'+esc(b.desc||"")+'</span>'
+ +(editBlok?'<div class="minirow"><span class="chip" onclick="event.stopPropagation();formBlock(\''+b.key+'\')">✏️ Ubah</span><span class="chip" onclick="event.stopPropagation();delBlock(\''+b.key+'\')">🗑️ Hapus</span></div>':"")+'</button>').join("")
+ +(editBlok?'<button class="block" style="border-style:dashed;text-align:center" onclick="formBlock()"><div class="bicon" style="margin:0 auto 11px">＋</div><b>Tambah Blok</b><span>Blok kategori baru</span></button>':"")
+ +'</div><h2 class="sec">Kartu Santri</h2>'}
+function openBlockHome(key){if(["setoran","sangu","majelis"].includes(key))return toast("Pilih kartu santri dulu, lalu buka kategori ini");curSantri=null;viewContents(key)}
+function viewPenampungan(jenis){const isKas=jenis==="kas";
+ const rows=DB.sangu.filter(x=>x.jenis===(isKas?"Bayar Kas":"Syahriah")).slice().sort((a,b)=>a.date<b.date?1:-1);
+ const total=rows.reduce((t,x)=>t+(x.nominal||0),0);
+ app.innerHTML=header(isKas?"Penampungan Kas":"Penampungan Syahriah","Khusus Admin","viewSantri()")+'<div class="page">'
+ +'<div class="saldo"><div class="lab">'+(isKas?"TOTAL KAS TERKUMPUL":"TOTAL SYAHRIAH TERKUMPUL")+'</div><div class="amt">'+rp(total)+'</div>'
+ +(isKas?'<div class="small" style="color:#fff8e6;opacity:.9">Kebutuhan pondok '+rp(total/2)+' • Dana piknik '+rp(total/2)+'</div>':"")+'</div>'
+ +'<div class="tblwrap"><table><thead><tr><th>Tanggal</th><th>Santri</th><th>Bulan</th><th class="num">Nominal</th></tr></thead><tbody>'
+ +(rows.length?rows.map(x=>{const s=santriById(x.santriId);return "<tr><td>"+fmtDate(x.date)+"</td><td><b>"+esc(s?s.name:"-")+"</b><br><span class='small'>"+esc(x.metode||"")+"</span></td><td>"+(x.months&&x.months.length?x.months.map(m=>MONTHS[m]).join(", ")+" "+x.year:"-")+"</td><td class='num'><b>"+rp(x.nominal)+"</b></td></tr>"}).join(""):'<tr><td colspan="4" class="empty">Belum ada pembayaran.</td></tr>')
+ +"</tbody></table></div></div>"}
 function viewSantri(q=""){const list=mySantri().filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));
  app.innerHTML=header("PPTQ Al Ihsan Terpadu",(isAdmin()?"Mode Admin":"Mode Wali • "+session.name))+
- '<div class="page"><div class="search"><input placeholder="🔎 Cari nama santri..." value="'+esc(q)+'" oninput="viewSantri(this.value)"></div>'+
+ '<div class="page">'+adminHome()+'<div class="search"><input placeholder="🔎 Cari nama santri..." value="'+esc(q)+'" oninput="viewSantri(this.value)"></div>'+
  (isAdmin()?'<button class="btn gold full mb" onclick="formSantri()">＋ Tambah Kartu Santri</button><button class="btn soft full mb" onclick="viewKodeWali()">🔑 Kode Wali ('+DB.walicodes.length+')</button><button class="btn soft full mb" onclick="viewBackup()">💾 Cadangan Data</button>':"")+
  (list.length?list.map((s,i)=>'<div class="card santri" style="animation-delay:'+(i*0.05)+'s" onclick="openSantri(\''+s.id+'\')"><div class="avatar">'+initials(s.name)+'</div><div class="grow"><div class="nm">'+esc(s.name)+'</div><div class="meta">Kelas '+esc(s.kelas)+" • Wali: "+esc(s.wali)+'</div><span class="chip">'+esc(s.code)+"</span>"+
  (isAdmin()?'<div class="minirow"><button onclick="event.stopPropagation();formSantri(\''+s.id+'\')">✏️ Edit</button><button class="del" onclick="event.stopPropagation();delSantri(\''+s.id+'\')">🗑️ Hapus</button></div>':"")+
@@ -319,7 +345,7 @@ function saveBlock(key){const title=$("#b_title").value.trim();if(!title)return 
 function delBlock(key){if(!confirm("Hapus blok ini?"))return;DB.blocks=DB.blocks.filter(b=>b.key!==key);save();viewMenu()}
 /* ===== ISI BLOK ===== */
 function viewContents(key){const b=DB.blocks.find(x=>x.key===key);const list=DB.contents.filter(c=>c.blockKey===key);
- app.innerHTML=header(b?b.title:"Isi",santriById(curSantri).name,"viewMenu()")+'<div class="page">'+
+ app.innerHTML=header(b?b.title:"Isi",curSantri&&santriById(curSantri)?santriById(curSantri).name:"Kategori Halaman",curSantri?"viewMenu()":"viewSantri()")+'<div class="page">'+
  (isAdmin()?'<button class="btn gold full mb" onclick="formContent(\''+key+'\')">＋ Tambah Isi</button>':"")+
  (list.length?list.map(c=>'<div class="card listitem"><b>'+esc(c.title)+"</b><p>"+esc(c.body)+"</p>"+
  (isAdmin()?'<div class="minirow"><button onclick="formContent(\''+key+"','"+c.id+'\')">✏️ Edit</button><button class="del" onclick="delContent(\''+key+"','"+c.id+'\')">🗑️ Hapus</button></div>':"")+"</div>").join(""):'<div class="empty">Belum ada isi.</div>')+"</div>"}
