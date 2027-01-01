@@ -142,8 +142,12 @@ async function rpc(fn,args){
   body:JSON.stringify(args)});
  if(!r.ok)throw new Error(await r.text());
  const t=await r.text();return t?JSON.parse(t):null}
-function bridgeSend(s){try{if(window.Kodular)window.Kodular.setWebViewString(s)}catch(e){}
- try{if(window.AppInventor)window.AppInventor.setWebViewString(s)}catch(e){}}
+function bridgeSend(s){const kirim=()=>{try{if(window.Kodular)window.Kodular.setWebViewString(s)}catch(e){}
+ try{if(window.AppInventor)window.AppInventor.setWebViewString(s)}catch(e){}};
+ kirim();setTimeout(kirim,1200);setTimeout(kirim,3500)}
+function bridgeStatus(){try{if(window.Kodular)return "Jembatan Kodular: terdeteksi"}catch(e){}
+ try{if(window.AppInventor)return "Jembatan AppInventor: terdeteksi"}catch(e){}
+ return "Jembatan: TIDAK terdeteksi"}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function seed(){return{
  santri:[
@@ -247,7 +251,7 @@ function viewLogin(skipRestore){if(!skipRestore){try{const sv=JSON.parse(localSt
  '<button class="loginCard '+(loginMode==="admin"?"sel":"")+'" onclick="pickLogin(\'admin\')"><div class="licon">🛡️</div><h3>Admin</h3><p>Pengurus pondok, kelola santri, setoran, sangu, dan penilaian.</p><span class="btn">Login Admin</span></button>'+
  '<button class="loginCard '+(loginMode==="wali"?"sel":"")+'" onclick="pickLogin(\'wali\')"><div class="licon gold">👨‍👩‍👧</div><h3>Login Wali Santri</h3><p>Masukkan kode wali dari admin, contoh WALI-001.</p><span class="btn gold">Login Wali</span></button></div>'+
  (loginMode?'<div class="loginForm"><label>'+(loginMode==="admin"?"Password Admin":"Kode Wali")+'</label><input id="loginInput" type="'+(loginMode==="admin"?"password":"text")+'" placeholder="'+(loginMode==="admin"?"Masukkan password admin":"Contoh: WALI-001")+'" onkeydown="if(event.key===\'Enter\')doLogin()"><button class="btn '+(loginMode==="wali"?"gold":"")+' full mt" onclick="doLogin()">Masuk</button></div>':"")+
- '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah<br>Versi index 2027.01.01-9</div></div>';
+ '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah<br>Versi index 2027.01.01-10<br>'+bridgeStatus()+'</div></div>';
  const i=$("#loginInput");if(i)i.focus()}
 function pickLogin(m){loginMode=m;viewLogin()}
 async function doLogin(){const v=$("#loginInput").value.trim();
