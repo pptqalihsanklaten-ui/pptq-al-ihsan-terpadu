@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PPTQ Al Ihsan Terpadu</title>
+<style>
+:root{--green:#06392a;--green2:#0a5c43;--gold:#c9a227;--gold2:#e3b93c;--cream:#f7f2e4;--paper:#fffdf6;--ink:#12352a;--mut:#7a7567;--red:#b42318;--shadow:0 10px 28px rgba(6,57,42,.16),0 2px 6px rgba(6,57,42,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,rgba(227,185,60,.20),transparent 34%),linear-gradient(160deg,#04291e,#0a5c43 60%,#06392a);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;opacity:.055;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 4 44 28 68 36 44 44 36 68 28 44 4 36 28 28Z' fill='none' stroke='%23e3b93c'/%3E%3Ccircle cx='36' cy='36' r='9' fill='none' stroke='%23e3b93c'/%3E%3C/svg%3E")}
+#app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;background:var(--cream);background-image:radial-gradient(rgba(6,57,42,.055) 1px,transparent 1px);background-size:14px 14px;box-shadow:0 0 44px rgba(0,0,0,.35);overflow:hidden}
+.serif{font-family:Georgia,"Playfair Display","Times New Roman",serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;transition:transform .12s,filter .12s}
+button:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(180deg,var(--green2),var(--green));color:#fffdf6;padding:12px 16px;border-radius:13px;font-weight:750;box-shadow:0 6px 16px rgba(6,57,42,.25)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2b2103}
+.btn.soft{background:#fff;border:1px solid #e7ddc2;color:var(--ink);box-shadow:none}
+.btn.danger{background:#fff1f0;color:var(--red);box-shadow:none}
+.btn.full{width:100%}
+.small{font-size:12px;color:var(--mut)} .mut{color:var(--mut)}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid #e2d7b8;border-radius:13px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+label{font-size:12px;font-weight:750;color:#4c5a52;display:block;margin:13px 0 6px}
+.page{animation:in .24s ease both;padding:16px 16px 34px}
+@keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid #eee3c6;border-radius:20px;box-shadow:var(--shadow);padding:16px}
+.chip{display:inline-flex;padding:4px 9px;border-radius:999px;background:#f6ead0;color:#7a5c05;font-size:11px;font-weight:800}
+.header{position:relative;color:#fff8e6;padding:20px 16px 24px;border-radius:0 0 30px 30px;background:radial-gradient(circle at 88% 0,rgba(227,185,60,.28),transparent 38%),linear-gradient(155deg,#0a5c43,#06392a 68%);overflow:hidden}
+.header:before{content:"";position:absolute;width:190px;height:190px;border:1.5px solid rgba(255,248,230,.22);border-radius:50%;left:-92px;top:-104px;box-shadow:0 0 0 22px rgba(255,248,230,.035),0 0 0 48px rgba(255,248,230,.025)}
+.header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.hrow{position:relative;z-index:1;display:flex;align-items:center;gap:11px}
+.iconbtn{width:40px;height:40px;border-radius:50%;background:rgba(255,248,230,.14);color:#fff8e6;font-size:19px;display:grid;place-items:center;flex:0 0 auto;position:relative}
+.badge{position:absolute;top:-3px;right:-3px;background:#d92d20;color:#fff;border-radius:999px;font-size:10px;font-weight:900;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+.htitle{font-size:23px;font-weight:800;line-height:1.08}.hsub{font-size:12px;opacity:.82;margin-top:3px}
+/* LOGIN */
+.login{min-height:100vh;color:#fff8e6;padding:44px 20px 24px;position:relative;background:radial-gradient(circle at 88% 4%,rgba(227,185,60,.24),transparent 36%),linear-gradient(165deg,#0a5c43,#06392a 62%,#04291e);overflow:hidden}
+.login:before{content:"";position:absolute;width:260px;height:260px;border:1.5px solid rgba(255,248,230,.20);border-radius:50%;left:-128px;top:-118px;box-shadow:0 0 0 28px rgba(255,248,230,.035),0 0 0 62px rgba(255,248,230,.025)}
+.login>*{position:relative;z-index:1}
+.brand{text-align:center;margin-top:18px}
+.brand .b1{font-size:31px;font-weight:900;letter-spacing:.5px;line-height:1}
+.brand .b2{font-size:42px;font-weight:800;line-height:1.05}
+.brand .b3{letter-spacing:7px;font-size:11px;color:#f0d47a;margin-top:7px}
+.masuk{text-align:center;margin:34px 0 16px}.masuk b{font-size:16px}.masuk div{font-size:12px;opacity:.8;margin-top:3px}
+.loginGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.loginCard{background:var(--paper);color:var(--ink);border-radius:19px;padding:15px 13px;box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column;min-height:178px;animation:in .3s ease both}
+.loginCard:nth-child(2){animation-delay:.06s}
+.loginCard.sel{outline:3px solid rgba(227,185,60,.75)}
+.licon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--green);color:#f0d47a;margin-bottom:11px}
+.licon.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2b2103}
+.loginCard h3{margin:0 0 5px;font-size:14.5px;line-height:1.2}
+.loginCard p{margin:0 0 13px;font-size:11px;line-height:1.45;color:var(--mut);flex:1}
+.loginCard .btn{width:100%;padding:10px 6px;font-size:12.5px;border-radius:10px}
+.loginForm{margin-top:14px;background:rgba(255,253,246,.97);color:var(--ink);border-radius:19px;padding:15px;box-shadow:var(--shadow);animation:up .24s ease both}
+.foot{text-align:center;font-size:10.5px;opacity:.62;margin-top:28px}
+/* SANTRI */
+.search{display:flex;gap:9px;margin:2px 0 12px}.search input{border-radius:999px;padding-left:17px;box-shadow:0 4px 14px rgba(6,57,42,.08)}
+.santri{display:flex;align-items:center;gap:13px;width:100%;text-align:left;margin-bottom:12px;animation:in .28s ease both}
+.avatar{width:54px;height:54px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;color:#fff8e6;font-weight:900;font-size:18px;background:radial-gradient(circle at 30% 25%,#12805f,var(--green));border:2.5px solid #ecd27c;box-shadow:0 6px 14px rgba(6,57,42,.25)}
+.santri .nm{font-weight:850;font-size:16px;line-height:1.2}.santri .meta{font-size:12px;color:var(--mut);margin:3px 0 6px}
+.chev{margin-left:auto;font-size:24px;color:#b7a86f}
+.minirow{display:flex;gap:7px;margin-top:9px}.minirow button{padding:7px 11px;border-radius:999px;background:#f3ecd7;font-size:11.5px;font-weight:800;color:var(--ink)}
+.minirow button.del{background:#fff1f0;color:var(--red)}
+/* MENU */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.block{background:var(--paper);border:1px solid #eee3c6;border-radius:21px;box-shadow:var(--shadow);padding:17px 14px;text-align:left;min-height:132px;animation:in .28s ease both;position:relative}
+.bicon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:#e7f2ea;margin-bottom:11px}
+.block b{display:block;font-size:14.5px;line-height:1.25}.block span{display:block;font-size:11px;color:var(--mut);line-height:1.4;margin-top:4px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1}.mt{margin-top:14px}.mb{margin-bottom:14px}
+h2.sec{font-size:18px;margin:20px 0 11px}.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px;margin-bottom:12px}
+.tab{white-space:nowrap;padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid #e7ddc2;font-weight:800;font-size:12.5px;color:var(--ink)}
+.tab.on{background:var(--green);color:#fff8e6;border-color:var(--green)}
+.listitem{margin-bottom:11px}.listitem b{font-size:14.5px}.listitem p{white-space:pre-line;font-size:13px;line-height:1.55;color:#43534a;margin:6px 0 0}
+.empty{text-align:center;color:var(--mut);padding:30px 16px;font-size:13px;line-height:1.6}
+/* TABLE SANGU */
+.saldo{background:radial-gradient(circle at 90% 0,rgba(227,185,60,.35),transparent 42%),linear-gradient(150deg,#0a5c43,#06392a);color:#fff8e6;border-radius:23px;padding:19px;box-shadow:var(--shadow);margin-bottom:14px}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.fund{border-radius:20px;padding:15px;box-shadow:var(--shadow);border:1px solid rgba(201,162,39,.35);animation:up .35s both}
+.fund.pondok{background:linear-gradient(155deg,#eaf5ee,#fffdf6)}
+.fund.piknik{background:linear-gradient(155deg,#fdf3d7,#fffdf6)}
+.fund .fic{font-size:25px}.fund .ft{font-weight:800;font-size:13px;margin:6px 0 3px}
+.fund .fa{font-size:19px;font-weight:900;color:var(--green);letter-spacing:-.02em}
+.fund .fs{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.45}
+tfoot td{background:#f3ead2;font-weight:900;color:var(--green);border-top:2px solid var(--gold)}
+.filterrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.saldo .lab{font-size:11px;letter-spacing:2px;opacity:.8}.saldo .amt{font-size:31px;font-weight:900;margin:5px 0}
+.tblwrap{overflow-x:auto;border-radius:18px;border:1px solid #eee3c6;background:#fff;box-shadow:var(--shadow)}
+table{border-collapse:collapse;min-width:620px;width:100%;font-size:12.5px}
+th{background:var(--green);color:#fff8e6;text-align:left;padding:11px 10px;font-size:11px;letter-spacing:.4px}
+td{padding:11px 10px;border-top:1px solid #f0e7cf;vertical-align:top}
+tr:nth-child(even) td{background:#fffaf0}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th.num{text-align:right}.plus{color:#087443;font-weight:800}.minus{color:var(--red);font-weight:800}
+/* SHEET / MODAL */
+.overlay{position:fixed;inset:0;background:rgba(3,32,23,.58);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--cream);width:100%;max-width:480px;max-height:92vh;overflow-y:auto;border-radius:27px 27px 0 0;padding:13px 18px 28px;animation:up .26s ease both}
+.grab{width:46px;height:5px;border-radius:99px;background:#d8c99a;margin:0 auto 14px}
+.sheet h3{margin:0 0 4px;font-size:19px}
+.opt{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#fff;border:1.5px solid #eee3c6;border-radius:17px;padding:14px;margin-top:10px;box-shadow:0 4px 13px rgba(6,57,42,.07)}
+.opt .bicon{margin:0;width:44px;height:44px}.opt b{display:block}.opt span{font-size:11.5px;color:var(--mut)}
+.months{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.month{padding:9px 12px;border-radius:999px;background:#fff;border:1.5px solid #e2d7b8;font-weight:800;font-size:12px}
+.month.on{background:var(--green);color:#fff8e6;border-color:var(--green)}
+/* WHEEL */
+.wheels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wheelbox{text-align:center}.wheelbox .wl{font-size:11px;font-weight:850;margin-bottom:6px;min-height:28px;display:flex;align-items:flex-end;justify-content:center}
+.wheel{height:132px;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:16px;background:#fff;border:1.5px solid #e7ddc2;position:relative;scrollbar-width:none}
+.wheel::-webkit-scrollbar{display:none}
+.wheel:before,.wheel:after{content:"";display:block;height:44px}
+.wopt{height:44px;display:grid;place-items:center;scroll-snap-align:center;font-weight:850;font-size:17px;color:#a99f83}
+.wheelbox{position:relative}.wheelbox:after{content:"";position:absolute;left:0;right:0;top:calc(34px + 44px);height:44px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:rgba(227,185,60,.10);border-radius:10px;pointer-events:none}
+.score{text-align:center;background:linear-gradient(150deg,#0a5c43,#06392a);color:#fff8e6;border-radius:20px;padding:16px;margin-top:14px}
+.score .v{font-size:42px;font-weight:900;line-height:1}.score .p{color:#f0d47a;font-weight:850;margin-top:4px}
+.check{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1.5px solid #eee3c6;border-radius:16px;padding:13px;margin-bottom:9px;width:100%;text-align:left}
+.check .box{width:25px;height:25px;border-radius:8px;border:2px solid #cbbd8d;display:grid;place-items:center;flex:0 0 auto;font-weight:900;color:#fff}
+.check.on{border-color:var(--gold);background:#fffaf0}.check.on .box{background:var(--green);border-color:var(--green)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:var(--green);color:#fff8e6;padding:13px 19px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:var(--shadow);animation:up .25s ease both;max-width:92vw;text-align:center}
+.notif{display:flex;gap:12px}.notif.unread{border-color:var(--gold);background:#fffaf0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:6px;flex:0 0 auto}
+.receipt{background:linear-gradient(160deg,#0a5c43,#06392a);color:#fff8e6;border-radius:21px;padding:20px;text-align:center;border:2px solid #e3b93c}
+.receipt .amt{font-size:30px;font-weight:900;color:#f0d47a;margin:9px 0}
+@media(max-width:370px){.brand .b1{font-size:26px}.brand .b2{font-size:35px}.loginCard{min-height:190px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<script>
+"use strict";
+/* ===== DATA SURAT 114 ===== */
+const SURAH="Al-Fatihah:7,Al-Baqarah:286,Ali 'Imran:200,An-Nisa':176,Al-Ma'idah:120,Al-An'am:165,Al-A'raf:206,Al-Anfal:75,At-Taubah:129,Yunus:109,Hud:123,Yusuf:111,Ar-Ra'd:43,Ibrahim:52,Al-Hijr:99,An-Nahl:128,Al-Isra':112,Al-Kahf:110,Maryam:98,Thaha:135,Al-Anbiya':112,Al-Hajj:78,Al-Mu'minun:118,An-Nur:64,Al-Furqan:77,Asy-Syu'ara':227,An-Naml:93,Al-Qashash:88,Al-'Ankabut:69,Ar-Rum:60,Luqman:34,As-Sajdah:30,Al-Ahzab:73,Saba':54,Fathir:45,Yasin:83,Ash-Shaffat:182,Shad:88,Az-Zumar:75,Ghafir:85,Fushshilat:54,Asy-Syura:53,Az-Zukhruf:89,Ad-Dukhan:59,Al-Jatsiyah:37,Al-Ahqaf:35,Muhammad:38,Al-Fath:29,Al-Hujurat:18,Qaf:45,Adz-Dzariyat:60,Ath-Thur:49,An-Najm:62,Al-Qamar:55,Ar-Rahman:78,Al-Waqi'ah:96,Al-Hadid:29,Al-Mujadilah:22,Al-Hasyr:24,Al-Mumtahanah:13,Ash-Shaff:14,Al-Jumu'ah:11,Al-Munafiqun:11,At-Taghabun:18,Ath-Thalaq:12,At-Tahrim:12,Al-Mulk:30,Al-Qalam:52,Al-Haqqah:52,Al-Ma'arij:44,Nuh:28,Al-Jinn:28,Al-Muzzammil:20,Al-Muddatstsir:56,Al-Qiyamah:40,Al-Insan:31,Al-Mursalat:50,An-Naba':40,An-Nazi'at:46,'Abasa:42,At-Takwir:29,Al-Infithar:19,Al-Muthaffifin:36,Al-Insyiqaq:25,Al-Buruj:22,Ath-Thariq:17,Al-A'la:19,Al-Ghasyiyah:26,Al-Fajr:30,Al-Balad:20,Asy-Syams:15,Al-Lail:21,Adh-Dhuha:11,Asy-Syarh:8,At-Tin:8,Al-'Alaq:19,Al-Qadr:5,Al-Bayyinah:8,Az-Zalzalah:8,Al-'Adiyat:11,Al-Qari'ah:11,At-Takatsur:8,Al-'Ashr:3,Al-Humazah:9,Al-Fil:5,Quraisy:4,Al-Ma'un:7,Al-Kautsar:3,Al-Kafirun:6,An-Nashr:3,Al-Lahab:5,Al-Ikhlas:4,Al-Falaq:5,An-Nas:6".split(",").map((s,i)=>{const p=s.split(":");return{n:i+1,name:p[0],ayat:+p[1]}});
+const JUZ_START=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const OFFSET=[];let _acc=0;SURAH.forEach(s=>{OFFSET.push(_acc);_acc+=s.ayat});
+const TOTAL_AYAT=_acc;
+const gIdx=(surah,ayat)=>OFFSET[surah-1]+ayat-1;
+function fromGlobal(g){g=Math.max(0,Math.min(TOTAL_AYAT-1,g));let i=SURAH.length-1;while(OFFSET[i]>g)i--;return{surah:i+1,ayat:g-OFFSET[i]+1}}
+function juzRange(j){const s=gIdx(JUZ_START[j-1][0],JUZ_START[j-1][1]);const e=j<30?gIdx(JUZ_START[j][0],JUZ_START[j][1])-1:TOTAL_AYAT-1;return[s,e]}
+function surahInJuz(j){const[s,e]=juzRange(j);return SURAH.filter(x=>gIdx(x.n,x.ayat)>=s&&gIdx(x.n,1)<=e)}
+function quarterRange(j,q){const[s,e]=juzRange(j);const len=e-s+1;const a=s+Math.floor(len*(q-1)/4),b=s+Math.floor(len*q/4)-1;const A=fromGlobal(a),B=fromGlobal(b);return{from:A,to:B,text:SURAH[A.surah-1].name+" "+A.ayat+" – "+SURAH[B.surah-1].name+" "+B.ayat}}
+const MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+/* ===== STATE ===== */
+const KEY="pptq_alihsan_index_v1";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function seed(){return{
+ santri:[
+  {id:"s1",name:"Muhammad Rizky Ramadhan",kelas:"VII A",wali:"Bapak Slamet Ramadhan",code:"WALI-001",wa:""},
+  {id:"s2",name:"Ahmad Fauzan Alfarizi",kelas:"VIII B",wali:"Ibu Siti Maryam",code:"WALI-447",wa:""},
+  {id:"s3",name:"Bilal Abdurrahman Hakim",kelas:"VII B",wali:"Bapak Abdul Hakim",code:"WALI-102",wa:""},
+  {id:"s4",name:"Yusuf Hamzah Pratama",kelas:"IX A",wali:"Ibu Dewi Lestari",code:"WALI-215",wa:""}],
+ walicodes:[
+  {id:"w1",code:"WALI-001",name:"Bapak Slamet Ramadhan",wa:"",santriIds:["s1"]},
+  {id:"w2",code:"WALI-447",name:"Ibu Siti Maryam",wa:"",santriIds:["s2"]},
+  {id:"w3",code:"WALI-102",name:"Bapak Abdul Hakim",wa:"",santriIds:["s3"]},
+  {id:"w4",code:"WALI-215",name:"Ibu Dewi Lestari",wa:"",santriIds:["s4"]}],
+ blocks:[
+  {key:"setoran",title:"Setoran Tahfidz",icon:"📖",desc:"Ziyadah, muroja'ah, tasmi', sima'an",color:"#e7f2ea"},
+  {key:"majelis",title:"Penilaian dalam Majelis",icon:"🕌",desc:"Shubuh, Dhuha, Malam",color:"#f6ead0"},
+  {key:"sangu",title:"Sangu Santri",icon:"💰",desc:"Titipan, kas, syahriah, pengeluaran",color:"#e7f2ea"},
+  {key:"amaliyah",title:"Amaliyah & Kedisiplinan",icon:"⭐",desc:"Amaliyah harian santri",color:"#f6ead0"},
+  {key:"jadwal",title:"Jadwal Kegiatan",icon:"🗓️",desc:"Kegiatan harian dan pekanan",color:"#e7f2ea"},
+  {key:"doa",title:"Doa & Hadits",icon:"🤲",desc:"Doa dan hadits pilihan",color:"#f6ead0"},
+  {key:"info",title:"Info Pondok",icon:"📣",desc:"Pengumuman untuk wali santri",color:"#e7f2ea"},
+  {key:"kedisiplinan",title:"Tata Tertib",icon:"📋",desc:"Ketentuan pondok",color:"#f6ead0"}],
+ contents:[
+  {id:uid(),blockKey:"jadwal",title:"Kegiatan Harian",body:"03.30 Tahajud & Shubuh berjamaah\n05.00 Tahfidz Ba'da Shubuh\n07.00 Sekolah formal\n15.30 Tahfidz Ba'da Ashar\n19.30 Tahfidz Ba'da Isya (Malam)"},
+  {id:uid(),blockKey:"jadwal",title:"Kegiatan Pekanan",body:"Jumat: Sima'an Al-Qur'an dan kerja bakti pondok.\nAhad: Olahraga pagi dan muhadharah."},
+  {id:uid(),blockKey:"doa",title:"Doa Sebelum Belajar",body:"Allahumma inni as-aluka 'ilman naafi'an, wa rizqan thayyiban, wa 'amalan mutaqabbalan."},
+  {id:uid(),blockKey:"doa",title:"Hadits Keutamaan Menghafal Al-Qur'an",body:"Sebaik-baik kalian adalah yang belajar Al-Qur'an dan mengajarkannya. (HR. Bukhari)"},
+  {id:uid(),blockKey:"info",title:"Pengumuman Pondok",body:"Kunjungan wali santri dibuka setiap Ahad pukul 09.00–15.00 WIB di area tamu pondok."},
+  {id:uid(),blockKey:"kedisiplinan",title:"Ketentuan Umum",body:"Santri wajib mengikuti seluruh program pondok tepat waktu dan memakai seragam sesuai jadwal."},
+  {id:uid(),blockKey:"amaliyah",title:"Amaliyah Harian",body:"Dzikir pagi-petang, sholat sunnah rowatib, dan tahajud dicatat oleh musyrif setiap hari."}],
+ setoran:[],sangu:[],penilaian:[],notifs:[],
+ times:[{id:"t1",name:"Shubuh",icon:"🌅"},{id:"t2",name:"Dhuha",icon:"☀️"},{id:"t3",name:"Malam",icon:"🌙"}],
+ categories:[{id:uid(),name:"DZIKIR",on:true},{id:uid(),name:"SHOLAT SUNNAH",on:true},{id:uid(),name:"Rowatib",on:true},{id:uid(),name:"Waktu Tahajud",on:true}],
+ rules:[
+  {id:uid(),name:"Terlambat",desc:"Terlambat masuk majelis tahfidz",points:5,level:"Ringan",tab:"Tahfidz"},
+  {id:uid(),name:"Sakit",desc:"Tidak ikut program karena sakit",points:100,level:"Berat",tab:"Tahfidz"},
+  {id:uid(),name:"Terlambat sholat berjamaah",desc:"Terlambat mengikuti sholat berjamaah",points:5,level:"Ringan",tab:"Kesantrian"},
+  {id:uid(),name:"Tidak memakai seragam",desc:"Seragam tidak sesuai ketentuan pondok",points:3,level:"Sedang",tab:"Kesantrian"}]
+}}
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){DB=seed()}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));save();
+let session=null,curSantri=null,loginMode=null,editBlok=false,sanguTab="semua",majelisTab="waktu";
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>{if(!d)return"-";const x=new Date(d+"T00:00:00");return x.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})};
+const isAdmin=()=>session&&session.role==="admin";
+const mySantri=()=>isAdmin()?DB.santri:DB.santri.filter(s=>session.santriIds.includes(s.id));
+const santriById=id=>DB.santri.find(s=>s.id===id);
+function toast(m){$("#toast").innerHTML='<div class="toast">'+esc(m)+"</div>";setTimeout(()=>$("#toast").innerHTML="",2600)}
+function notify(santriId,title,body){DB.notifs.unshift({id:uid(),santriId,title,body,time:new Date().toISOString(),read:false});save()}
+function myNotifs(){return isAdmin()?DB.notifs:DB.notifs.filter(n=>session.santriIds.includes(n.santriId))}
+function header(title,sub,back){const un=myNotifs().filter(n=>!n.read).length;
+ return '<div class="header"><div class="hrow">'+(back?'<button class="iconbtn" onclick="'+back+'">‹</button>':"")+
+ '<div class="grow"><div class="htitle serif">'+esc(title)+'</div>'+(sub?'<div class="hsub">'+esc(sub)+"</div>":"")+"</div>"+
+ '<button class="iconbtn" onclick="viewNotifs()">🔔'+(un?'<span class="badge">'+un+"</span>":"")+"</button>"+
+ '<button class="iconbtn" onclick="logout()" title="Keluar">⏻</button></div></div>'}
+function initials(n){return n.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase()}
+/* ===== LOGIN ===== */
+function viewLogin(){session=null;app.innerHTML=
+ '<div class="login"><div class="brand"><div class="b1 serif">PPTQ AL IHSAN</div><div class="b2 serif">Terpadu</div><div class="b3">— KLATEN —</div></div>'+
+ '<div class="masuk"><b>Masuk ke Aplikasi</b><div>Pilih cara masuk di bawah ini</div></div>'+
+ '<div class="loginGrid">'+
+ '<button class="loginCard '+(loginMode==="admin"?"sel":"")+'" onclick="pickLogin(\'admin\')"><div class="licon">🛡️</div><h3>Admin</h3><p>Pengurus pondok, kelola santri, setoran, sangu, dan penilaian.</p><span class="btn">Login Admin</span></button>'+
+ '<button class="loginCard '+(loginMode==="wali"?"sel":"")+'" onclick="pickLogin(\'wali\')"><div class="licon gold">👨‍👩‍👧</div><h3>Login Wali Santri</h3><p>Masukkan kode wali dari admin, contoh WALI-001.</p><span class="btn gold">Login Wali</span></button></div>'+
+ (loginMode?'<div class="loginForm"><label>'+(loginMode==="admin"?"Password Admin":"Kode Wali")+'</label><input id="loginInput" type="'+(loginMode==="admin"?"password":"text")+'" placeholder="'+(loginMode==="admin"?"Masukkan password admin":"Contoh: WALI-001")+'" onkeydown="if(event.key===\'Enter\')doLogin()"><button class="btn '+(loginMode==="wali"?"gold":"")+' full mt" onclick="doLogin()">Masuk</button></div>':"")+
+ '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah • Versi index 2027.01.01-2</div></div>';
+ const i=$("#loginInput");if(i)i.focus()}
+function pickLogin(m){loginMode=m;viewLogin()}
+function doLogin(){const v=$("#loginInput").value.trim();
+ if(loginMode==="admin"){if(v!=="berkah123")return toast("Password admin salah");session={role:"admin"};toast("Selamat datang, Admin");return viewSantri()}
+ const w=DB.walicodes.find(x=>x.code.toUpperCase()===v.toUpperCase());
+ if(!w)return toast("Kode wali tidak ditemukan");
+ session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};toast("Selamat datang, "+w.name);viewSantri()}
+function logout(){loginMode=null;viewLogin()}
+/* ===== SANTRI ===== */
+function viewSantri(q=""){const list=mySantri().filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));
+ app.innerHTML=header("PPTQ Al Ihsan Terpadu",(isAdmin()?"Mode Admin":"Mode Wali • "+session.name))+
+ '<div class="page"><div class="search"><input placeholder="🔎 Cari nama santri..." value="'+esc(q)+'" oninput="viewSantri(this.value)"></div>'+
+ (isAdmin()?'<button class="btn gold full mb" onclick="formSantri()">＋ Tambah Kartu Santri</button><button class="btn soft full mb" onclick="viewKodeWali()">🔑 Kode Wali ('+DB.walicodes.length+')</button><button class="btn full mb" onclick="viewPenampungan(\'kas\')">💰 Penampungan Kas &amp; Syahriah</button>':"")+
+ (list.length?list.map((s,i)=>'<div class="card santri" style="animation-delay:'+(i*0.05)+'s" onclick="openSantri(\''+s.id+'\')"><div class="avatar">'+initials(s.name)+'</div><div class="grow"><div class="nm">'+esc(s.name)+'</div><div class="meta">Kelas '+esc(s.kelas)+" • Wali: "+esc(s.wali)+'</div><span class="chip">'+esc(s.code)+"</span>"+
+ (isAdmin()?'<div class="minirow"><button onclick="event.stopPropagation();formSantri(\''+s.id+'\')">✏️ Edit</button><button class="del" onclick="event.stopPropagation();delSantri(\''+s.id+'\')">🗑️ Hapus</button></div>':"")+
+ '</div><div class="chev">›</div></div>').join(""):'<div class="empty">Tidak ada santri ditemukan.</div>')+"</div>";
+ const inp=$(".search input");if(q){inp.focus();inp.setSelectionRange(q.length,q.length)}}
+function openSantri(id){curSantri=id;viewMenu()}
+function formSantri(id){const s=id?santriById(id):{name:"",kelas:"",wali:"",code:"",wa:""};
+ openSheet((id?"Edit":"Tambah")+" Kartu Santri",
+ '<label>Nama Santri</label><input id="f_name" value="'+esc(s.name)+'">'+
+ '<label>Kelas</label><input id="f_kelas" value="'+esc(s.kelas)+'" placeholder="Contoh: VII A">'+
+ '<label>Nama Wali</label><input id="f_wali" value="'+esc(s.wali)+'">'+
+ '<label>Kode Wali</label><input id="f_code" value="'+esc(s.code)+'" placeholder="Contoh: WALI-001">'+
+ '<label>Nomor WA Wali (untuk kirim Syahriah)</label><input id="f_wa" inputmode="tel" value="'+esc(s.wa||"")+'" placeholder="Contoh: 6281234567890">'+
+ '<button class="btn full mt" onclick="saveSantri(\''+(id||"")+'\')">Simpan</button>')}
+function saveSantri(id){const name=$("#f_name").value.trim();if(!name)return toast("Nama santri wajib diisi");
+ const data={name,kelas:$("#f_kelas").value.trim(),wali:$("#f_wali").value.trim(),code:$("#f_code").value.trim().toUpperCase(),wa:$("#f_wa").value.replace(/[^0-9]/g,"")};
+ if(id)Object.assign(santriById(id),data);else DB.santri.push(Object.assign({id:uid()},data));
+ save();closeSheet();toast("Kartu santri tersimpan");viewSantri()}
+function delSantri(id){const s=santriById(id);if(!confirm("Hapus kartu "+s.name+"?"))return;
+ DB.santri=DB.santri.filter(x=>x.id!==id);DB.walicodes.forEach(w=>w.santriIds=w.santriIds.filter(x=>x!==id));save();toast("Kartu santri dihapus");viewSantri()}
+/* ===== MENU / BLOK ===== */
+function viewMenu(){const s=santriById(curSantri);if(!s)return viewSantri();
+ app.innerHTML=header("Menu Utama",s.name+" • Kelas "+s.kelas,"viewSantri()")+
+ '<div class="page"><div class="card santri"><div class="avatar">'+initials(s.name)+'</div><div class="grow"><div class="nm">'+esc(s.name)+'</div><div class="meta">Kelas '+esc(s.kelas)+" • Wali: "+esc(s.wali)+'</div><span class="chip">'+esc(s.code)+"</span></div></div>"+
+ '<div class="row mb"><h2 class="sec grow" style="margin:0">Blok Kategori</h2>'+(isAdmin()?'<button class="btn soft" onclick="editBlok=!editBlok;viewMenu()">'+(editBlok?"Selesai":"✏️ Edit Blok")+"</button>":"")+"</div>"+
+ '<div class="grid">'+DB.blocks.map((b,i)=>'<button class="block" style="animation-delay:'+(i*0.04)+'s" onclick="openBlock(\''+b.key+'\')"><div class="bicon" style="background:'+esc(b.color||"#e7f2ea")+'">'+esc(b.icon)+"</div><b>"+esc(b.title)+"</b><span>"+esc(b.desc||"")+"</span>"+
+ (editBlok&&isAdmin()?'<div class="minirow"><span class="chip" onclick="event.stopPropagation();formBlock(\''+b.key+'\')">✏️ Ubah</span><span class="chip" onclick="event.stopPropagation();delBlock(\''+b.key+'\')">🗑️ Hapus</span></div>':"")+"</button>").join("")+
+ (editBlok&&isAdmin()?'<button class="block" style="border-style:dashed;text-align:center" onclick="formBlock()"><div class="bicon" style="margin:0 auto 11px">＋</div><b>Tambah Blok</b><span>Blok kategori baru</span></button>':"")+
+ "</div></div>"}
+function openBlock(key){if(key==="setoran")return viewSetoran();if(key==="sangu")return viewSangu();if(key==="majelis")return viewMajelis();viewContents(key)}
+function formBlock(key){const b=key?DB.blocks.find(x=>x.key===key):{title:"",icon:"⭐",desc:"",color:"#e7f2ea"};
+ openSheet((key?"Edit":"Tambah")+" Blok",
+ '<label>Nama Blok</label><input id="b_title" value="'+esc(b.title)+'">'+
+ '<label>Ikon (emoji)</label><input id="b_icon" value="'+esc(b.icon)+'">'+
+ '<label>Keterangan</label><input id="b_desc" value="'+esc(b.desc||"")+'">'+
+ '<label>Warna Ikon</label><select id="b_color"><option value="#e7f2ea">Hijau muda</option><option value="#f6ead0">Emas muda</option><option value="#e8eef7">Biru muda</option><option value="#f7e8ee">Merah muda</option></select>'+
+ '<button class="btn full mt" onclick="saveBlock(\''+(key||"")+'\')">Simpan Blok</button>');
+ $("#b_color").value=b.color||"#e7f2ea"}
+function saveBlock(key){const title=$("#b_title").value.trim();if(!title)return toast("Nama blok wajib diisi");
+ const data={title,icon:$("#b_icon").value.trim()||"⭐",desc:$("#b_desc").value.trim(),color:$("#b_color").value};
+ if(key)Object.assign(DB.blocks.find(x=>x.key===key),data);else DB.blocks.push(Object.assign({key:"blok"+uid()},data));
+ save();closeSheet();toast("Blok tersimpan");viewMenu()}
+function delBlock(key){if(!confirm("Hapus blok ini?"))return;DB.blocks=DB.blocks.filter(b=>b.key!==key);save();viewMenu()}
+/* ===== ISI BLOK ===== */
+function viewContents(key){const b=DB.blocks.find(x=>x.key===key);const list=DB.contents.filter(c=>c.blockKey===key);
+ app.innerHTML=header(b?b.title:"Isi",santriById(curSantri).name,"viewMenu()")+'<div class="page">'+
+ (isAdmin()?'<button class="btn gold full mb" onclick="formContent(\''+key+'\')">＋ Tambah Isi</button>':"")+
+ (list.length?list.map(c=>'<div class="card listitem"><b>'+esc(c.title)+"</b><p>"+esc(c.body)+"</p>"+
+ (isAdmin()?'<div class="minirow"><button onclick="formContent(\''+key+"','"+c.id+'\')">✏️ Edit</button><button class="del" onclick="delContent(\''+key+"','"+c.id+'\')">🗑️ Hapus</button></div>':"")+"</div>").join(""):'<div class="empty">Belum ada isi.</div>')+"</div>"}
+function formContent(key,id){const c=id?DB.contents.find(x=>x.id===id):{title:"",body:""};
+ openSheet((id?"Edit":"Tambah")+" Isi",'<label>Judul</label><input id="c_title" value="'+esc(c.title)+'"><label>Isi</label><textarea id="c_body" rows="6">'+esc(c.body)+'</textarea><button class="btn full mt" onclick="saveContent(\''+key+"','"+(id||"")+'\')">Simpan</button>')}
+function saveContent(key,id){const title=$("#c_title").value.trim();if(!title)return toast("Judul wajib diisi");
+ if(id)Object.assign(DB.contents.find(x=>x.id===id),{title,body:$("#c_body").value});
+ else DB.contents.push({id:uid(),blockKey:key,title,body:$("#c_body").value});
+ save();closeSheet();viewContents(key)}
+function delContent(key,id){if(!confirm("Hapus isi ini?"))return;DB.contents=DB.contents.filter(c=>c.id!==id);save();viewContents(key)}
+/* ===== KODE WALI ===== */
+function viewKodeWali(){app.innerHTML=header("Kode Wali","Satu kode bisa tersambung beberapa santri","viewSantri()")+
+ '<div class="page"><button class="btn gold full mb" onclick="formKode()">＋ Tambah Kode Wali</button>'+
+ DB.walicodes.map(w=>'<div class="card listitem"><div class="row"><b class="grow">'+esc(w.code)+'</b><span class="chip">'+w.santriIds.length+' santri</span></div><p>'+esc(w.name)+(w.wa?"\nWA: "+esc(w.wa):"")+"\n"+w.santriIds.map(id=>{const s=santriById(id);return s?"• "+s.name:""}).join("\n")+'</p><div class="minirow"><button onclick="formKode(\''+w.id+'\')">✏️ Edit</button><button class="del" onclick="delKode(\''+w.id+'\')">🗑️ Hapus</button></div></div>').join("")+"</div>"}
+function formKode(id){const w=id?DB.walicodes.find(x=>x.id===id):{code:"WALI-"+String(Math.floor(100+Math.random()*900)),name:"",wa:"",santriIds:[]};
+ openSheet((id?"Edit":"Tambah")+" Kode Wali",
+ '<label>Kode</label><input id="k_code" value="'+esc(w.code)+'"><label>Nama Wali</label><input id="k_name" value="'+esc(w.name)+'"><label>Nomor WA</label><input id="k_wa" inputmode="tel" value="'+esc(w.wa||"")+'"><label>Santri yang tersambung (boleh banyak)</label>'+
+ DB.santri.map(s=>'<button type="button" class="check '+(w.santriIds.includes(s.id)?"on":"")+'" data-sid="'+s.id+'" onclick="this.classList.toggle(\'on\')"><span class="box">✓</span><span><b>'+esc(s.name)+'</b><br><span class="small">Kelas '+esc(s.kelas)+"</span></span></button>").join("")+
+ '<button class="btn full mt" onclick="saveKode(\''+(id||"")+'\')">Simpan Kode Wali</button>')}
+function saveKode(id){const code=$("#k_code").value.trim().toUpperCase();if(!code)return toast("Kode wajib diisi");
+ const santriIds=[...document.querySelectorAll(".check.on[data-sid]")].map(x=>x.dataset.sid);
+ const data={code,name:$("#k_name").value.trim(),wa:$("#k_wa").value.replace(/[^0-9]/g,""),santriIds};
+ if(id)Object.assign(DB.walicodes.find(x=>x.id===id),data);else DB.walicodes.push(Object.assign({id:uid()},data));
+ santriIds.forEach(sid=>{const s=santriById(sid);if(s){s.code=code;if(data.wa)s.wa=data.wa}});
+ save();closeSheet();toast("Kode wali tersimpan");viewKodeWali()}
+function delKode(id){if(!confirm("Hapus kode wali ini?"))return;DB.walicodes=DB.walicodes.filter(w=>w.id!==id);save();viewKodeWali()}
+/* ===== SETORAN ===== */
+let setForm=null;
+function lastZiyadah(sid){const l=DB.setoran.filter(x=>x.santriId===sid&&x.jenis==="Ziyadah");return l.length?l[l.length-1]:null}
+function viewSetoran(){const s=santriById(curSantri);const idx=mySantri().findIndex(x=>x.id===curSantri);
+ if(!setForm||setForm.santriId!==curSantri){const last=lastZiyadah(curSantri);let juz=30,surah=78,ayat=1;
+  if(last&&last.surah){const nx=fromGlobal(gIdx(last.surah,last.ayatTo)+1);surah=nx.surah;ayat=nx.ayat;juz=last.juz||30}
+  setForm={santriId:curSantri,jenis:"Ziyadah",juz,surah,ayatFrom:ayat,ayatTo:ayat,quarter:1,extra:[]}}
+ const f=setForm,surahs=surahInJuz(f.juz);
+ if(!surahs.some(x=>x.n===f.surah))f.surah=surahs[0].n;
+ const sur=SURAH[f.surah-1];f.ayatFrom=Math.min(Math.max(1,f.ayatFrom),sur.ayat);f.ayatTo=Math.min(Math.max(f.ayatFrom,f.ayatTo),sur.ayat);
+ const hist=DB.setoran.filter(x=>x.santriId===curSantri).slice().reverse();
+ app.innerHTML=header("PENILAIAN HAFALAN",s.name+" • "+fmtDate(today()),"viewMenu()")+'<div class="page">'+
+ '<div class="row mb"><button class="btn soft" onclick="moveSantri(-1)">‹</button><div class="grow" style="text-align:center"><b>'+esc(s.name)+'</b><div class="small">Kelas '+esc(s.kelas)+'</div></div><button class="btn soft" onclick="moveSantri(1)">›</button></div>'+
+ (isAdmin()?'<div class="card"><label style="margin-top:0">Penguji / Ustadz</label><input id="st_penguji" placeholder="Nama penguji">'+
+ '<label>Jenis Setoran</label><div class="tabs">'+["Ziyadah","Muroja'ah","Sambung Ayat","Tasmi'","¼ Juz","Sima'an"].map(j=>'<button class="tab '+(f.jenis===j?"on":"")+'" onclick="setJenis(\''+j.replace(/'/g,"\\'")+'\')">'+j+"</button>").join("")+"</div>"+
+ '<label>Juz</label><select id="st_juz" onchange="setForm.juz=+this.value;viewSetoran()">'+Array.from({length:30},(_,i)=>'<option '+(f.juz===i+1?"selected":"")+">"+(i+1)+"</option>").join("")+"</select>"+
+ (f.jenis==="Tasmi'"?'<p class="small mt">Tasmi\' juz penuh: Juz '+f.juz+" ("+quarterRange(f.juz,1).text.split(" – ")[0]+" – "+quarterRange(f.juz,4).text.split(" – ")[1]+")</p>":
+  f.jenis==="¼ Juz"?'<label>Seperempat</label><div class="months">'+[1,2,3,4].map(q=>'<button class="month '+(f.quarter===q?"on":"")+'" onclick="setForm.quarter='+q+';viewSetoran()">Seperempat '+q+"</button>").join("")+'</div><p class="small mt">Otomatis tercatat: <b>'+quarterRange(f.juz,f.quarter).text+"</b></p>":
+  '<label>Surat (hanya surat di Juz '+f.juz+')</label><select id="st_surah" onchange="setForm.surah=+this.value;setForm.ayatFrom=1;setForm.ayatTo=1;viewSetoran()">'+surahs.map(x=>'<option value="'+x.n+'" '+(f.surah===x.n?"selected":"")+">"+x.n+". "+x.name+" ("+x.ayat+" ayat)</option>").join("")+"</select>"+
+  '<div class="row"><div class="grow"><label>Ayat dari</label><input id="st_from" type="number" min="1" max="'+sur.ayat+'" value="'+f.ayatFrom+'"></div><div class="grow"><label>Ayat sampai</label><input id="st_to" type="number" min="1" max="'+sur.ayat+'" value="'+f.ayatTo+'"></div></div>'+
+  '<label>Halaman</label><input id="st_page" type="number" placeholder="Halaman mushaf">'+
+  '<div id="extraRows">'+f.extra.map((e,i)=>'<div class="row mt"><select onchange="setForm.extra['+i+'].surah=+this.value">'+SURAH.map(x=>'<option value="'+x.n+'" '+(e.surah===x.n?"selected":"")+">"+x.n+". "+x.name+"</option>").join("")+'</select><input type="number" value="'+e.ayatFrom+'" onchange="setForm.extra['+i+'].ayatFrom=+this.value" placeholder="dari"><input type="number" value="'+e.ayatTo+'" onchange="setForm.extra['+i+'].ayatTo=+this.value" placeholder="sampai"></div>').join("")+"</div>"+
+  '<button class="btn soft full mt" onclick="setForm.extra.push({surah:'+f.surah+',ayatFrom:1,ayatTo:1});viewSetoran()">＋ Tambah surat lanjutan</button>')+
+ '<h2 class="sec">Penilaian (putar rodanya)</h2><div class="wheels">'+
+ wheel("Kelancaran","kelancaran",0,100,5,90)+wheel("Tajwid","tajwid",0,100,5,90)+wheel("Makhorijul Huruf","makhraj",0,100,5,90)+"</div>"+
+ '<div class="wheels mt">'+["Salah Kata","Salah Ayat","Lompat Ayat"].map((n,i)=>wheel(n,"err"+i,0,20,1,0)).join("")+"</div>"+
+ '<div class="wheels mt">'+["Terbalik Urutan","Tidak Lanjut","Ayat Tertukar"].map((n,i)=>wheel(n,"err"+(i+3),0,20,1,0)).join("")+"</div>"+
+ '<div class="wheels mt"><div></div>'+wheel("Huruf Tertinggal","err6",0,20,1,0)+"<div></div></div>"+
+ '<div class="score"><div class="small" style="color:#fff8e6;opacity:.8">NILAI AKHIR</div><div class="v" id="scoreVal">90</div><div class="p" id="scorePred">Jayyid Jiddan</div></div>'+
+ '<label>Catatan</label><textarea id="st_note" rows="2"></textarea>'+
+ '<button class="btn gold full mt" onclick="saveSetoran()">Simpan Setoran</button></div>':"")+
+ '<h2 class="sec">Riwayat Setoran</h2>'+
+ (hist.length?hist.map(h=>'<div class="card listitem"><div class="row"><b class="grow">'+esc(h.jenis)+" • Juz "+h.juz+'</b><span class="chip">Nilai '+h.score+"</span></div><p>"+esc(h.detail)+"\n"+fmtDate(h.date)+" • Penguji: "+esc(h.penguji||"-")+(h.note?"\n"+esc(h.note):"")+"</p>"+
+ (isAdmin()?'<div class="minirow"><button class="del" onclick="delSetoran(\''+h.id+'\')">🗑️ Hapus</button></div>':"")+"</div>").join(""):'<div class="empty">Belum ada riwayat setoran.</div>')+"</div>";
+ initWheels()}
+function moveSantri(d){const l=mySantri();let i=l.findIndex(x=>x.id===curSantri);i=(i+d+l.length)%l.length;curSantri=l[i].id;setForm=null;viewSetoran()}
+function setJenis(j){setForm.jenis=j;viewSetoran()}
+function wheel(label,id,min,max,step,val){let o="";for(let v=min;v<=max;v+=step)o+='<div class="wopt" data-v="'+v+'">'+v+"</div>";
+ return '<div class="wheelbox"><div class="wl">'+label+'</div><div class="wheel" id="w_'+id+'" data-val="'+val+'" onscroll="wheelScroll(this)">'+o+"</div></div>"}
+function initWheels(){document.querySelectorAll(".wheel").forEach(w=>{const opts=[...w.children];const i=opts.findIndex(o=>+o.dataset.v===+w.dataset.val);w.scrollTop=Math.max(0,i)*44});calcScore()}
+let wheelTimer;function wheelScroll(w){clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{const i=Math.round(w.scrollTop/44);const o=w.children[Math.max(0,Math.min(w.children.length-1,i))];if(o){w.dataset.val=o.dataset.v;calcScore()}},70)}
+function wVal(id){const w=$("#w_"+id);return w?+w.dataset.val:0}
+function calcScore(){if(!$("#scoreVal"))return;let err=0;for(let i=0;i<7;i++)err+=wVal("err"+i);
+ const base=(wVal("kelancaran")+wVal("tajwid")+wVal("makhraj"))/3;
+ const score=Math.max(0,Math.round(base-err*2));$("#scoreVal").textContent=score;
+ $("#scorePred").textContent=score>=95?"Mumtaz":score>=85?"Jayyid Jiddan":score>=75?"Jayyid":score>=65?"Maqbul":"Perlu Diulang";return score}
+function saveSetoran(){const f=setForm;let detail="";
+ if(f.jenis==="Tasmi'")detail="Juz "+f.juz+" penuh";
+ else if(f.jenis==="¼ Juz")detail="Juz "+f.juz+" Seperempat "+f.quarter+": "+quarterRange(f.juz,f.quarter).text;
+ else{f.ayatFrom=+$("#st_from").value||1;f.ayatTo=+$("#st_to").value||f.ayatFrom;
+  detail=SURAH[f.surah-1].name+" ayat "+f.ayatFrom+"–"+f.ayatTo+($("#st_page").value?" • Halaman "+$("#st_page").value:"")+
+  f.extra.map(e=>" + "+SURAH[e.surah-1].name+" "+e.ayatFrom+"–"+e.ayatTo).join("")}
+ const rec={id:uid(),santriId:curSantri,date:today(),jenis:f.jenis,juz:f.juz,surah:f.surah,ayatFrom:f.ayatFrom,ayatTo:f.ayatTo,quarter:f.quarter,detail,penguji:$("#st_penguji").value.trim(),note:$("#st_note").value.trim(),score:calcScore()};
+ DB.setoran.push(rec);const s=santriById(curSantri);
+ notify(curSantri,"📖 Setoran "+s.name,rec.jenis+" Juz "+rec.juz+" • "+detail+" • Nilai "+rec.score+" • "+fmtDate(rec.date));
+ save();toast("Setoran tersimpan, notifikasi terkirim ke wali tersambung");setForm=null;viewSetoran()}
+function delSetoran(id){if(!confirm("Hapus riwayat setoran ini?"))return;DB.setoran=DB.setoran.filter(x=>x.id!==id);save();viewSetoran()}
+
+/* ===== PENAMPUNGAN KAS & SYAHRIAH (ADMIN) ===== */
+let penTab="kas",penMonth="",penYear="";
+function penList(jenis){return DB.sangu.filter(x=>x.jenis===jenis)
+ .filter(x=>{const ms=(x.months&&x.months.length)?x.months:[+x.date.slice(5,7)-1];
+   const yr=x.year||+x.date.slice(0,4);
+   return (penMonth===""||ms.includes(+penMonth))&&(penYear===""||yr===+penYear)})
+ .slice().sort((a,b)=>a.date<b.date?1:-1)}
+function penNominal(x){return x.nominal||x.keluar||x.masuk||0}
+function viewPenampungan(tab){if(!isAdmin())return toast("Halaman ini khusus Admin");
+ penTab=tab||penTab;const isKas=penTab==="kas";
+ const list=penList(isKas?"Bayar Kas":"Syahriah");
+ const total=list.reduce((t,x)=>t+penNominal(x),0);
+ const totalBulan=list.reduce((t,x)=>t+((x.months&&x.months.length)||1),0);
+ const pondok=Math.floor(total/2),piknik=total-pondok;
+ const years=[...new Set([new Date().getFullYear(),...DB.sangu.map(x=>x.year||+x.date.slice(0,4))])].sort((a,b)=>b-a);
+ app.innerHTML=header("Penampungan Uang","Khusus Admin • Kas dan Syahriah terpisah","viewSantri()")+'<div class="page">'+
+ '<div class="tabs"><button class="tab '+(isKas?"on":"")+'" onclick="viewPenampungan(\'kas\')">🧾 Kas Santri</button>'+
+ '<button class="tab '+(!isKas?"on":"")+'" onclick="viewPenampungan(\'syahriah\')">🎓 Syahriah</button></div>'+
+ '<div class="filterrow"><div><label>Bulan</label><select onchange="penMonth=this.value;viewPenampungan()"><option value="">Semua Bulan</option>'+
+ MONTHS.map((m,i)=>'<option value="'+i+'"'+(String(i)===String(penMonth)?" selected":"")+">"+m+"</option>").join("")+'</select></div>'+
+ '<div><label>Tahun</label><select onchange="penYear=this.value;viewPenampungan()"><option value="">Semua Tahun</option>'+
+ years.map(y=>'<option value="'+y+'"'+(String(y)===String(penYear)?" selected":"")+">"+y+"</option>").join("")+"</select></div></div>"+
+ (isKas?
+  '<div class="saldo"><div class="lab">TOTAL KAS TERKUMPUL</div><div class="amt">'+rp(total)+'</div><div class="small" style="color:#fff8e6;opacity:.85">'+list.length+" transaksi • "+totalBulan+" bulan kas terbayar • Rp10.000 per santri per bulan</div></div>"+
+  '<div class="split2">'+
+  '<div class="fund pondok"><div class="fic">🧹</div><div class="ft">Kebutuhan Pondok</div><div class="fa">'+rp(pondok)+'</div><div class="fs">Kolom 1 • Rp5.000 per santri per bulan<br>Alat kebersihan dan kebutuhan pondok lainnya</div></div>'+
+  '<div class="fund piknik"><div class="fic">🎒</div><div class="ft">Dana Piknik</div><div class="fa">'+rp(piknik)+'</div><div class="fs">Kolom 2 • Rp5.000 per santri per bulan<br>Tambahan dana untuk piknik santri</div></div></div>'
+ :
+  '<div class="saldo"><div class="lab">TOTAL SYAHRIAH TERKUMPUL</div><div class="amt">'+rp(total)+'</div><div class="small" style="color:#fff8e6;opacity:.85">'+list.length+" transaksi • "+totalBulan+" bulan syahriah terbayar • Rp450.000 per bulan</div></div>")+
+ '<button class="btn gold full mb" onclick="formPenampungan(\''+(isKas?"Bayar Kas":"Syahriah")+'\')">＋ Catat '+(isKas?"Kas":"Syahriah")+" Santri</button>"+
+ (isKas?
+  '<div class="tblwrap"><table><thead><tr><th>Tanggal</th><th>Santri</th><th>Bulan</th><th class="num">Total Kas</th><th class="num">🧹 Kebutuhan Pondok</th><th class="num">🎒 Dana Piknik</th><th>Aksi</th></tr></thead><tbody>'+
+  (list.length?list.map(x=>{const n=penNominal(x),p=Math.floor(n/2),s=santriById(x.santriId);
+   return "<tr><td>"+fmtDate(x.date)+"</td><td><b>"+esc(s?s.name:"-")+"</b><br><span class='small'>Kelas "+esc(s?s.kelas:"-")+"</span></td><td>"+(x.months||[]).map(m=>MONTHS[m]).join(", ")+" "+(x.year||"")+'</td><td class="num"><b>'+rp(n)+'</b></td><td class="num plus">'+rp(p)+'</td><td class="num plus">'+rp(n-p)+'</td><td><button class="chip" onclick="delPenampungan(\''+x.id+'\')">Hapus</button></td></tr>'}).join("")
+   :'<tr><td colspan="7" class="empty">Belum ada kas terkumpul pada pilihan ini.</td></tr>')+
+  '</tbody><tfoot><tr><td colspan="3">JUMLAH TOTAL</td><td class="num">'+rp(total)+'</td><td class="num">'+rp(pondok)+'</td><td class="num">'+rp(piknik)+"</td><td></td></tr></tfoot></table></div>"
+ :
+  '<div class="tblwrap"><table><thead><tr><th>Tanggal</th><th>Santri</th><th>Bulan</th><th>Metode</th><th class="num">Nominal Syahriah</th><th>Aksi</th></tr></thead><tbody>'+
+  (list.length?list.map(x=>{const s=santriById(x.santriId);
+   return "<tr><td>"+fmtDate(x.date)+"</td><td><b>"+esc(s?s.name:"-")+"</b><br><span class='small'>Kelas "+esc(s?s.kelas:"-")+"</span></td><td>"+(x.months||[]).map(m=>MONTHS[m]).join(", ")+" "+(x.year||"")+"</td><td>"+esc(x.metode||"-")+(x.petugas?"<br><span class='small'>"+esc(x.petugas)+"</span>":"")+'</td><td class="num"><b>'+rp(penNominal(x))+'</b></td><td><button class="chip" onclick="waSyahriah(\''+x.id+'\')">WA</button> <button class="chip" onclick="receipt(\''+x.id+'\')">Bukti</button> <button class="chip" onclick="delPenampungan(\''+x.id+'\')">Hapus</button></td></tr>'}).join("")
+   :'<tr><td colspan="6" class="empty">Belum ada syahriah terkumpul pada pilihan ini.</td></tr>')+
+  '</tbody><tfoot><tr><td colspan="4">JUMLAH TOTAL SYAHRIAH</td><td class="num">'+rp(total)+"</td><td></td></tr></tfoot></table></div>")+
+ '<p class="small mt">Data di halaman ini otomatis menampung transaksi '+(isKas?"Bayar Kas":"Syahriah")+' dari Sangu tiap santri, jadi tidak perlu catat dua kali.</p></div>'}
+function formPenampungan(jenis){sanguMonths=[];const isKas=jenis==="Bayar Kas";
+ openSheet("Catat "+jenis,
+ '<label>Santri</label><select id="pn_santri">'+DB.santri.map(s=>'<option value="'+s.id+'">'+esc(s.name)+" • Kelas "+esc(s.kelas)+"</option>").join("")+"</select>"+
+ '<label>Tanggal</label><input id="pn_date" type="date" value="'+today()+'">'+
+ '<label>Bulan (boleh centang banyak)</label><div class="months">'+MONTHS.map((m,i)=>'<button type="button" class="month" data-m="'+i+'" onclick="toggleMonth(this)">'+m+"</button>").join("")+'</div>'+
+ '<label>Tahun</label><input id="pn_year" type="number" value="'+new Date().getFullYear()+'">'+
+ '<label>Nominal per bulan (bisa diubah)</label><input id="sg_nominal" type="number" inputmode="numeric" value="'+(isKas?10000:450000)+'" oninput="sgTotal()">'+
+ '<p class="small mt">Total: <b id="sg_total">Rp0</b>'+(isKas?" • terbagi 5.000 kebutuhan pondok + 5.000 dana piknik per bulan":"")+"</p>"+
+ '<label>Metode</label><select id="pn_metode"><option>Tunai</option><option>BANK</option><option>Sangu</option></select>'+
+ '<label>Petugas</label><input id="pn_petugas" placeholder="Nama petugas/bendahara">'+
+ '<button class="btn gold full mt" onclick="savePenampungan(\''+jenis+'\')">Simpan ke Penampungan</button>')}
+function savePenampungan(jenis){const per=+$("#sg_nominal").value||0;
+ if(per<=0)return toast("Nominal wajib diisi");
+ if(!sanguMonths.length)return toast("Pilih minimal satu bulan");
+ const sid=$("#pn_santri").value,nominal=per*sanguMonths.length,metode=$("#pn_metode").value;
+ const isKas=jenis==="Bayar Kas";
+ const rec={id:uid(),santriId:sid,date:$("#pn_date").value||today(),jenis,nominal,
+  masuk:0,keluar:(isKas||metode==="Sangu")?nominal:0,metode,
+  petugas:$("#pn_petugas").value.trim(),keterangan:jenis,
+  months:sanguMonths.slice().sort((a,b)=>a-b),year:+$("#pn_year").value||new Date().getFullYear()};
+ DB.sangu.push(rec);const s=santriById(sid);
+ notify(sid,"💰 Transaksi "+s.name,jenis+" "+rp(nominal)+" ("+rec.months.map(m=>MONTHS[m]).join(", ")+" "+rec.year+") • "+metode+" • Sisa sangu "+rp(saldo(sid))+" • "+fmtDate(rec.date));
+ save();closeSheet();toast(jenis+" tersimpan di penampungan");
+ viewPenampungan(isKas?"kas":"syahriah");if(!isKas)receipt(rec.id)}
+function delPenampungan(id){if(!confirm("Hapus catatan ini dari penampungan dan riwayat santri?"))return;
+ DB.sangu=DB.sangu.filter(x=>x.id!==id);save();viewPenampungan()}
+/* ===== SANGU ===== */
+function sanguList(sid){return DB.sangu.filter(x=>x.santriId===sid).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+function saldo(sid){return sanguList(sid).reduce((t,x)=>t+(x.masuk||0)-(x.keluar||0),0)}
+function viewSangu(){const s=santriById(curSantri);let run=0;
+ const rows=sanguList(curSantri).map(x=>{run+=(x.masuk||0)-(x.keluar||0);return{x,run}});
+ const show=rows.filter(r=>sanguTab==="semua"||(sanguTab==="kas"&&r.x.jenis==="Bayar Kas")||(sanguTab==="syahriah"&&r.x.jenis==="Syahriah")||(sanguTab==="pengeluaran"&&r.x.jenis==="Pengeluaran"));
+ app.innerHTML=header("Sangu Santri",s.name+" • Kelas "+s.kelas,"viewMenu()")+'<div class="page">'+
+ '<div class="saldo"><div class="lab">SISA SANGU</div><div class="amt">'+rp(saldo(curSantri))+'</div><div class="small" style="color:#fff8e6;opacity:.85">'+esc(s.name)+" • "+esc(s.code)+"</div></div>"+
+ (isAdmin()?'<div class="row mb"><button class="btn gold grow" onclick="titipanSheet()">＋ Titipan</button><button class="btn grow" onclick="formSangu(\'Pengeluaran\')">− Pengeluaran</button></div>':"")+
+ '<div class="tabs">'+[["semua","Semua"],["kas","Riwayat Kas"],["syahriah","Riwayat Syahriah"],["pengeluaran","Riwayat Pengeluaran"]].map(t=>'<button class="tab '+(sanguTab===t[0]?"on":"")+'" onclick="sanguTab=\''+t[0]+'\';viewSangu()">'+t[1]+"</button>").join("")+"</div>"+
+ '<div class="tblwrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th class="num">Masuk</th><th class="num">Keluar</th><th class="num">Saldo</th><th>Aksi</th></tr></thead><tbody>'+
+ (show.length?show.slice().reverse().map(r=>{const x=r.x;return "<tr><td>"+fmtDate(x.date)+"</td><td><b>"+esc(x.jenis)+"</b><br>"+esc(x.keterangan||"")+(x.months&&x.months.length?"<br>"+x.months.map(m=>MONTHS[m]).join(", ")+" "+x.year:"")+"<br><span class='small'>"+esc(x.metode||"")+(x.petugas?" • "+esc(x.petugas):"")+"</span></td>"+
+ '<td class="num plus">'+(x.masuk?rp(x.masuk):"-")+'</td><td class="num minus">'+(x.keluar?rp(x.keluar):"-")+'</td><td class="num"><b>'+rp(r.run)+"</b></td>"+
+ "<td>"+(x.jenis==="Syahriah"?'<button class="chip" onclick="waSyahriah(\''+x.id+'\')">WA</button> <button class="chip" onclick="receipt(\''+x.id+'\')">Bukti</button> ':"")+
+ (isAdmin()?'<button class="chip" onclick="delSangu(\''+x.id+'\')">Hapus</button>':"")+"</td></tr>"}).join(""):'<tr><td colspan="6" class="empty">Belum ada transaksi.</td></tr>')+
+ "</tbody></table></div></div>"}
+function titipanSheet(){openSheet("Titipan","<p class='small'>Pilih jenis titipan untuk "+esc(santriById(curSantri).name)+"</p>"+
+ [["Uang Sangu","💵","Titipan uang sangu santri"],["Tabungan","🏦","Tabungan santri"],["Bayar Kas","🧾","Rp10.000 per bulan, bisa banyak bulan"],["Syahriah","🎓","Rp450.000, bisa banyak bulan"],["Lainnya","✉️","Titipan lain-lain"]].map(o=>
+ '<button class="opt" onclick="formSangu(\''+o[0]+'\')"><span class="bicon">'+o[1]+"</span><span><b>"+o[0]+"</b><span>"+o[2]+"</span></span></button>").join(""))}
+let sanguMonths=[];
+function formSangu(jenis){sanguMonths=[];const isKas=jenis==="Bayar Kas",isSyah=jenis==="Syahriah";
+ const def=isKas?10000:isSyah?450000:"";
+ openSheet(jenis,
+ '<label>Tanggal</label><input id="sg_date" type="date" value="'+today()+'">'+
+ ((isKas||isSyah)?'<label>Bulan (boleh centang banyak)</label><div class="months">'+MONTHS.map((m,i)=>'<button type="button" class="month" data-m="'+i+'" onclick="toggleMonth(this)">'+m+"</button>").join("")+'</div><label>Tahun</label><input id="sg_year" type="number" value="'+new Date().getFullYear()+'">':"")+
+ '<label>Nominal '+(isKas||isSyah?"per bulan (bisa diubah)":"")+'</label><input id="sg_nominal" type="number" inputmode="numeric" value="'+def+'" placeholder="Contoh: 100000" oninput="sgTotal()">'+
+ ((isKas||isSyah)?'<p class="small mt">Total: <b id="sg_total">Rp0</b></p>':"")+
+ '<label>Metode</label><select id="sg_metode"><option>Tunai</option><option>BANK</option>'+(isKas||isSyah?'<option>Sangu</option>':"")+"</select>"+
+ '<label>Petugas</label><input id="sg_petugas" placeholder="Nama petugas/bendahara">'+
+ '<label>Keterangan</label><input id="sg_ket" placeholder="Keterangan transaksi">'+
+ '<button class="btn gold full mt" onclick="saveSangu(\''+jenis+'\')">Simpan Transaksi</button>')}
+function toggleMonth(el){el.classList.toggle("on");const m=+el.dataset.m;
+ sanguMonths=el.classList.contains("on")?[...sanguMonths,m]:sanguMonths.filter(x=>x!==m);sgTotal()}
+function sgTotal(){const t=$("#sg_total");if(t)t.textContent=rp((+$("#sg_nominal").value||0)*Math.max(1,sanguMonths.length))}
+function saveSangu(jenis){const per=+$("#sg_nominal").value||0;if(per<=0)return toast("Nominal wajib diisi");
+ const isKas=jenis==="Bayar Kas",isSyah=jenis==="Syahriah";
+ if((isKas||isSyah)&&!sanguMonths.length)return toast("Pilih minimal satu bulan");
+ const nominal=(isKas||isSyah)?per*sanguMonths.length:per;
+ const metode=$("#sg_metode").value;let masuk=0,keluar=0;
+ if(jenis==="Pengeluaran"||isKas)keluar=nominal;
+ else if(isSyah){if(metode==="Sangu")keluar=nominal}
+ else masuk=nominal;
+ const rec={id:uid(),santriId:curSantri,date:$("#sg_date").value||today(),jenis,nominal,masuk,keluar,metode,petugas:$("#sg_petugas").value.trim(),keterangan:$("#sg_ket").value.trim()||jenis,months:sanguMonths.slice().sort((a,b)=>a-b),year:$("#sg_year")?+$("#sg_year").value:new Date().getFullYear()};
+ DB.sangu.push(rec);const s=santriById(curSantri);
+ notify(curSantri,"💰 Transaksi "+s.name,jenis+" "+rp(nominal)+(rec.months.length?" ("+rec.months.map(m=>MONTHS[m]).join(", ")+" "+rec.year+")":"")+" • "+metode+" • Sisa sangu "+rp(saldo(curSantri))+" • "+fmtDate(rec.date));
+ save();closeSheet();toast("Transaksi tersimpan, notifikasi terkirim ke wali tersambung");viewSangu();
+ if(isSyah)receipt(rec.id)}
+function delSangu(id){if(!confirm("Hapus transaksi ini?"))return;DB.sangu=DB.sangu.filter(x=>x.id!==id);save();viewSangu()}
+function waText(x){const s=santriById(x.santriId);const bln=x.months.map(m=>MONTHS[m]).join(", ");
+ return "Assalamualaikum wr wb. Admin PPTQ Al-ihsan. Terima kasih, transaksi "+s.name+" tanggal "+fmtDate(x.date)+" sebesar "+rp(x.nominal)+" melalui "+x.metode+", rincian SPP PONDOK TP 2026/2027 ("+bln+") "+rp(x.nominal)+", Telah kami terima, PPTQ AL-IHSAN Boarding school-Tahfidz-SMP-SMA-Kuliyyatul muallimin AL-IHSAN, Hormat kami, Bag. Keuangan."}
+function waSyahriah(id){const x=DB.sangu.find(v=>v.id===id),s=santriById(x.santriId);
+ const w=DB.walicodes.find(v=>v.santriIds.includes(s.id));const num=(s.wa||(w&&w.wa)||"").replace(/[^0-9]/g,"");
+ if(!num)return toast("Nomor WA wali belum ditanam admin di kartu santri");
+ window.open("https://wa.me/"+num+"?text="+encodeURIComponent(waText(x)),"_blank")}
+function receipt(id){const x=DB.sangu.find(v=>v.id===id),s=santriById(x.santriId);
+ openSheet("Bukti Transaksi Syahriah",
+ '<div class="receipt"><div class="serif" style="font-size:21px;font-weight:900">PPTQ AL IHSAN Terpadu</div><div class="small" style="color:#f0d47a;letter-spacing:3px">KLATEN</div><div class="amt">'+rp(x.nominal)+'</div><div>'+esc(s.name)+'</div><div class="small" style="color:#fff8e6;opacity:.85">Syahriah '+x.months.map(m=>MONTHS[m]).join(", ")+" "+x.year+"<br>"+fmtDate(x.date)+" • "+esc(x.metode)+"</div></div>"+
+ '<button class="btn gold full mt" onclick="downloadReceipt(\''+id+'\')">⬇️ Unduh Gambar Bukti</button>'+
+ '<button class="btn full mt" onclick="waSyahriah(\''+id+'\')">Kirim WA ke Wali</button>')}
+function downloadReceipt(id){const x=DB.sangu.find(v=>v.id===id),s=santriById(x.santriId);
+ const c=document.createElement("canvas");c.width=900;c.height=620;const g=c.getContext("2d");
+ const gr=g.createLinearGradient(0,0,900,620);gr.addColorStop(0,"#0a5c43");gr.addColorStop(1,"#06392a");g.fillStyle=gr;g.fillRect(0,0,900,620);
+ g.strokeStyle="#e3b93c";g.lineWidth=6;g.strokeRect(26,26,848,568);g.textAlign="center";g.fillStyle="#fff8e6";
+ g.font="900 48px Georgia";g.fillText("PPTQ AL IHSAN Terpadu",450,120);
+ g.font="700 24px sans-serif";g.fillStyle="#f0d47a";g.fillText("B U K T I   T R A N S A K S I   S Y A H R I A H",450,170);
+ g.font="900 72px sans-serif";g.fillText(rp(x.nominal),450,285);
+ g.fillStyle="#fff8e6";g.font="700 36px sans-serif";g.fillText(s.name,450,365);
+ g.font="28px sans-serif";g.fillText("Syahriah "+x.months.map(m=>MONTHS[m]).join(", ")+" "+x.year,450,425);
+ g.fillText(fmtDate(x.date)+" • "+x.metode,450,475);
+ g.font="24px sans-serif";g.fillStyle="#f0d47a";g.fillText("Hormat kami, Bag. Keuangan",450,545);
+ const a=document.createElement("a");a.download="bukti-syahriah-"+s.name.replace(/\s+/g,"-")+".png";a.href=c.toDataURL("image/png");a.click();toast("Gambar bukti diunduh")}
+/* ===== MAJELIS ===== */
+function viewMajelis(){const s=santriById(curSantri);
+ app.innerHTML=header("Penilaian dalam Majelis",s.name,"viewMenu()")+'<div class="page">'+
+ '<div class="tabs">'+[["waktu","Waktu"],["dashboard","Dashboard"],["riwayat","Riwayat Penilaian"],["tata","Tata Tertib"],["kategori","Kategori Amaliyah"]].map(t=>'<button class="tab '+(majelisTab===t[0]?"on":"")+'" onclick="majelisTab=\''+t[0]+'\';viewMajelis()">'+t[1]+"</button>").join("")+"</div>"+
+ majelisBody()+"</div>"}
+function majelisBody(){
+ if(majelisTab==="waktu")return '<div class="grid">'+DB.times.map(t=>'<button class="block" onclick="formPenilaian(\''+t.id+'\')"><div class="bicon">'+esc(t.icon||"🕌")+"</div><b>"+esc(t.name)+"</b><span>Klik untuk menilai santri</span></button>").join("")+
+  (isAdmin()?'<button class="block" style="border-style:dashed;text-align:center" onclick="formTime()"><div class="bicon" style="margin:0 auto 11px">＋</div><b>Tambah Waktu</b><span>Waktu majelis baru</span></button>':"")+"</div>"+
+  (isAdmin()?DB.times.map(t=>'<div class="minirow"><button onclick="formTime(\''+t.id+'\')">✏️ '+esc(t.name)+'</button><button class="del" onclick="delTime(\''+t.id+'\')">🗑️ Hapus '+esc(t.name)+"</button></div>").join(""):"");
+ if(majelisTab==="riwayat"){const l=DB.penilaian.filter(p=>p.santriId===curSantri).slice().reverse();
+  return l.length?l.map(p=>'<div class="card listitem"><div class="row"><b class="grow">'+esc(p.timeName)+" • "+fmtDate(p.date)+'</b><span class="chip">Poin '+p.score+'</span></div><p>'+(p.rules.length?"Pengurangan: "+p.rules.map(esc).join(", "):"Tidak ada pengurangan")+(p.categories.length?"\nAmaliyah: "+p.categories.map(esc).join(", "):"")+"</p>"+
+  (isAdmin()?'<div class="minirow"><button class="del" onclick="delPenilaian(\''+p.id+'\')">🗑️ Hapus</button></div>':"")+"</div>").join(""):'<div class="empty">Belum ada riwayat penilaian.</div>'}
+ if(majelisTab==="dashboard"){const l=DB.penilaian.filter(p=>p.santriId===curSantri);
+  const avg=l.length?Math.round(l.reduce((t,p)=>t+p.score,0)/l.length):0;
+  const rank=mySantri().map(s=>{const x=DB.penilaian.filter(p=>p.santriId===s.id);return{name:s.name,avg:x.length?Math.round(x.reduce((t,p)=>t+p.score,0)/x.length):0,n:x.length}}).sort((a,b)=>b.avg-a.avg);
+  return '<div class="score" style="margin:0 0 14px"><div class="small" style="color:#fff8e6;opacity:.8">RATA-RATA POIN</div><div class="v">'+avg+'</div><div class="p">'+l.length+' kali penilaian</div></div>'+
+  rank.map((r,i)=>'<div class="card listitem"><div class="row"><b class="grow">'+(i+1)+". "+esc(r.name)+'</b><span class="chip">'+r.avg+" poin • "+r.n+"x</span></div></div>").join("")}
+ if(majelisTab==="tata")return (isAdmin()?'<button class="btn gold full mb" onclick="formRule()">＋ Tambah Aturan</button>':"")+
+  ["Tahfidz","Kesantrian"].map(tab=>'<h2 class="sec">'+tab+"</h2>"+DB.rules.filter(r=>r.tab===tab).map(r=>'<div class="card listitem"><div class="row"><b class="grow">'+esc(r.name)+'</b><span class="chip">-'+r.points+" • "+esc(r.level)+"</span></div><p>"+esc(r.desc)+"</p>"+
+  (isAdmin()?'<div class="minirow"><button onclick="formRule(\''+r.id+'\')">✏️ Edit</button><button class="del" onclick="delRule(\''+r.id+'\')">🗑️ Hapus</button></div>':"")+"</div>").join("")).join("");
+ if(majelisTab==="kategori")return (isAdmin()?'<button class="btn gold full mb" onclick="formCategory()">＋ Tambah Kategori</button>':"")+
+  DB.categories.map(c=>'<div class="card listitem"><div class="row"><b class="grow">'+esc(c.name)+'</b><span class="chip">'+(c.on?"Aktif":"Nonaktif")+"</span></div>"+
+  (isAdmin()?'<div class="minirow"><button onclick="formCategory(\''+c.id+'\')">✏️ Edit</button><button class="del" onclick="delCategory(\''+c.id+'\')">🗑️ Hapus</button></div>':"")+"</div>").join("");
+ return ""}
+function formTime(id){const t=id?DB.times.find(x=>x.id===id):{name:"",icon:"🕌"};
+ openSheet((id?"Edit":"Tambah")+" Waktu Majelis",'<label>Nama Waktu</label><input id="tm_name" value="'+esc(t.name)+'" placeholder="Contoh: Ashar"><label>Ikon</label><input id="tm_icon" value="'+esc(t.icon||"🕌")+'"><button class="btn full mt" onclick="saveTime(\''+(id||"")+'\')">Simpan</button>')}
+function saveTime(id){const name=$("#tm_name").value.trim();if(!name)return toast("Nama waktu wajib diisi");
+ if(id)Object.assign(DB.times.find(x=>x.id===id),{name,icon:$("#tm_icon").value});else DB.times.push({id:uid(),name,icon:$("#tm_icon").value||"🕌"});
+ save();closeSheet();viewMajelis()}
+function delTime(id){if(!confirm("Hapus waktu ini?"))return;DB.times=DB.times.filter(t=>t.id!==id);save();viewMajelis()}
+function formPenilaian(timeId){const t=DB.times.find(x=>x.id===timeId),s=santriById(curSantri);
+ if(!isAdmin()){majelisTab="riwayat";return viewMajelis()}
+ openSheet("Penilaian "+t.name,"<p class='small'>"+esc(s.name)+" • centang yang terjadi, poin berkurang otomatis</p>"+
+ '<label>Tanggal</label><input id="pn_date" type="date" value="'+today()+'"><label>Pengurangan Poin</label>'+
+ DB.rules.map(r=>'<button type="button" class="check" data-rule="'+r.id+'" data-points="'+r.points+'" data-name="'+esc(r.name)+'" onclick="this.classList.toggle(\'on\');pnScore()"><span class="box">✓</span><span class="grow"><b>'+esc(r.name)+'</b><br><span class="small">'+esc(r.desc)+'</span></span><span class="chip">-'+r.points+"</span></button>").join("")+
+ '<label>Kategori Amaliyah</label>'+DB.categories.filter(c=>c.on).map(c=>'<button type="button" class="check" data-cat="'+esc(c.name)+'" onclick="this.classList.toggle(\'on\')"><span class="box">✓</span><span><b>'+esc(c.name)+"</b></span></button>").join("")+
+ '<div class="score"><div class="small" style="color:#fff8e6;opacity:.8">POIN AKHIR</div><div class="v" id="pn_score">100</div></div>'+
+ '<button class="btn gold full mt" onclick="savePenilaian(\''+timeId+'\')">Simpan Penilaian</button>')}
+function pnScore(){let p=100;document.querySelectorAll(".check.on[data-rule]").forEach(x=>p-=+x.dataset.points);
+ $("#pn_score").textContent=Math.max(0,p);return Math.max(0,p)}
+function savePenilaian(timeId){const t=DB.times.find(x=>x.id===timeId);
+ const rules=[...document.querySelectorAll(".check.on[data-rule]")].map(x=>x.dataset.name);
+ const categories=[...document.querySelectorAll(".check.on[data-cat]")].map(x=>x.dataset.cat);
+ const rec={id:uid(),santriId:curSantri,timeId,timeName:t.name,date:$("#pn_date").value||today(),rules,categories,score:pnScore()};
+ DB.penilaian.push(rec);const s=santriById(curSantri);
+ notify(curSantri,"🕌 Penilaian Majelis "+s.name,t.name+" • "+fmtDate(rec.date)+" • Poin "+rec.score+(rules.length?" • Pengurangan: "+rules.join(", "):" • Tanpa pengurangan")+(categories.length?" • Amaliyah: "+categories.join(", "):""));
+ save();closeSheet();toast("Penilaian tersimpan, notifikasi terkirim ke wali tersambung");majelisTab="riwayat";viewMajelis()}
+function delPenilaian(id){if(!confirm("Hapus penilaian ini?"))return;DB.penilaian=DB.penilaian.filter(p=>p.id!==id);save();viewMajelis()}
+function formRule(id){const r=id?DB.rules.find(x=>x.id===id):{name:"",desc:"",points:5,level:"Ringan",tab:"Tahfidz"};
+ openSheet((id?"Edit":"Tambah")+" Aturan",'<label>Nama</label><input id="r_name" value="'+esc(r.name)+'"><label>Keterangan</label><input id="r_desc" value="'+esc(r.desc)+'"><label>Poin Pengurangan</label><input id="r_points" type="number" value="'+r.points+'"><label>Tingkat</label><select id="r_level"><option>Ringan</option><option>Sedang</option><option>Berat</option></select><label>Tab</label><select id="r_tab"><option>Tahfidz</option><option>Kesantrian</option></select><button class="btn full mt" onclick="saveRule(\''+(id||"")+'\')">Simpan</button>');
+ $("#r_level").value=r.level;$("#r_tab").value=r.tab}
+function saveRule(id){const data={name:$("#r_name").value.trim(),desc:$("#r_desc").value.trim(),points:+$("#r_points").value||0,level:$("#r_level").value,tab:$("#r_tab").value};
+ if(!data.name)return toast("Nama aturan wajib diisi");
+ if(id)Object.assign(DB.rules.find(x=>x.id===id),data);else DB.rules.push(Object.assign({id:uid()},data));
+ save();closeSheet();viewMajelis()}
+function delRule(id){if(!confirm("Hapus aturan ini?"))return;DB.rules=DB.rules.filter(r=>r.id!==id);save();viewMajelis()}
+function formCategory(id){const c=id?DB.categories.find(x=>x.id===id):{name:"",on:true};
+ openSheet((id?"Edit":"Tambah")+" Kategori Amaliyah",'<label>Nama Kategori</label><input id="ct_name" value="'+esc(c.name)+'"><label>Status</label><select id="ct_on"><option value="1">Aktif</option><option value="0">Nonaktif</option></select><button class="btn full mt" onclick="saveCategory(\''+(id||"")+'\')">Simpan</button>');
+ $("#ct_on").value=c.on?"1":"0"}
+function saveCategory(id){const name=$("#ct_name").value.trim();if(!name)return toast("Nama kategori wajib diisi");
+ const data={name,on:$("#ct_on").value==="1"};
+ if(id)Object.assign(DB.categories.find(x=>x.id===id),data);else DB.categories.push(Object.assign({id:uid()},data));
+ save();closeSheet();viewMajelis()}
+function delCategory(id){if(!confirm("Hapus kategori ini?"))return;DB.categories=DB.categories.filter(c=>c.id!==id);save();viewMajelis()}
+/* ===== NOTIFIKASI ===== */
+function viewNotifs(){const list=myNotifs();
+ app.innerHTML=header("Notifikasi",isAdmin()?"Semua notifikasi":"Hanya santri yang tersambung dengan kode kamu","viewSantri()")+
+ '<div class="page">'+(list.length?'<button class="btn soft full mb" onclick="readAll()">Tandai semua sudah dibaca</button>'+
+ list.map(n=>'<div class="card listitem notif '+(n.read?"":"unread")+'">'+(n.read?"":'<span class="dot"></span>')+'<div class="grow"><b>'+esc(n.title)+"</b><p>"+esc(n.body)+'</p><p class="small">'+new Date(n.time).toLocaleString("id-ID")+"</p></div></div>").join("")
+ :'<div class="empty">Belum ada notifikasi.</div>')+"</div>"}
+function readAll(){myNotifs().forEach(n=>n.read=true);save();viewNotifs()}
+/* ===== SHEET ===== */
+function openSheet(title,body){$("#modal").innerHTML='<div class="overlay" onclick="if(event.target===this)closeSheet()"><div class="sheet"><div class="grab"></div><h3 class="serif">'+esc(title)+"</h3>"+body+"</div></div>"}
+function closeSheet(){$("#modal").innerHTML=""}
+viewLogin();
+</script>
+</body>
+</html>
