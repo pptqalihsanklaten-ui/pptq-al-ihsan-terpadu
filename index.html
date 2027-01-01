@@ -133,6 +133,15 @@ function quarterRange(j,q){const[s,e]=juzRange(j);const len=e-s+1;const a=s+Math
 const MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 /* ===== STATE ===== */
 const KEY="pptq_alihsan_index_v1";
+const SESSION_KEY="pptq_alihsan_session_v1";
+const SUPA_URL="https://xfkyybnrhtnvuvrrlxlp.supabase.co";
+const SUPA_KEY="sb_publishable_Nh7pB44Heh2RLfMJiTdd4A_K6d9Q5SR";
+async function rpc(fn,args){
+ const r=await fetch(SUPA_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:true,
+  headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json"},
+  body:JSON.stringify(args)});
+ if(!r.ok)throw new Error(await r.text());
+ const t=await r.text();return t?JSON.parse(t):null}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function seed(){return{
  santri:[
@@ -171,8 +180,41 @@ function seed(){return{
   {id:uid(),name:"Terlambat sholat berjamaah",desc:"Terlambat mengikuti sholat berjamaah",points:5,level:"Ringan",tab:"Kesantrian"},
   {id:uid(),name:"Tidak memakai seragam",desc:"Seragam tidak sesuai ketentuan pondok",points:3,level:"Sedang",tab:"Kesantrian"}]
 }}
-let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){DB=seed()}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));save();
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}
+if(!DB||!Array.isArray(DB.santri)){try{DB=JSON.parse(localStorage.getItem(KEY+"_backup"))}catch(e){DB=null}}
+if(!DB||!Array.isArray(DB.santri))DB=seed();
+DB=Object.assign(seed(),DB);
+["santri","walicodes","blocks","contents","setoran","sangu","penilaian","notifs","times","categories","rules"].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});
+let syncTimer=null,syncWarned=false;
+const save=()=>{const s=JSON.stringify(DB);localStorage.setItem(KEY,s);try{localStorage.setItem(KEY+"_backup",s)}catch(e){}
+ let _adm=false;try{_adm=!!(session&&session.role==="admin")}catch(e){}
+ if(_adm){
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>{rpc("pptq_save_admin",{pass:"berkah123",new_data:DB})
+   .then(()=>{if(syncWarned)toast("Tersimpan ke Supabase");syncWarned=false})
+   .catch(()=>{if(!syncWarned){syncWarned=true;toast("Belum tersambung server, data tersimpan di HP dulu")}})},700)}};save();
+function adoptServerData(d){if(!d||!Array.isArray(d.santri))return false;
+ DB=Object.assign(seed(),d);
+ ["santri","walicodes","blocks","contents","setoran","sangu","penilaian","notifs","times","categories","rules"].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});
+ const s=JSON.stringify(DB);localStorage.setItem(KEY,s);try{localStorage.setItem(KEY+"_backup",s)}catch(e){}
+ return true}
+async function refreshFromServer(){
+ try{
+  if(session&&session.role==="admin"){
+   const d=await rpc("pptq_get_admin",{pass:"berkah123"});
+   if(d&&Array.isArray(d.santri)&&d.santri.length){adoptServerData(d);toast("Terhubung Supabase, data server dimuat")}
+   else{await rpc("pptq_save_admin",{pass:"berkah123",new_data:DB});toast("Data HP ini sudah naik ke server")}
+  }else if(session&&session.role==="wali"){
+   const d=await rpc("pptq_get_wali",{kode:session.code});
+   if(d&&Array.isArray(d.santri)){adoptServerData(d);toast("Data terbaru dari Supabase dimuat");
+    const w=DB.walicodes[0];if(w){session.name=w.name;session.santriIds=w.santriIds.slice()}}
+   else toast("Kode wali belum ada di server, login Admin dulu")
+  }
+  if(session)viewSantri();
+ }catch(e){toast("Gagal terhubung Supabase: "+String(e.message||e).slice(0,80))}}
+function viewBackup(){openSheet("Cadangan Data",'<p class="small">Salin semua isi kotak ini dan simpan di WA/Notes. Kalau HP ganti atau data hilang, tempel lagi di kotak bawah lalu klik Pulihkan.</p><label>Data saat ini</label><textarea id="bk_out" rows="6" readonly>'+esc(JSON.stringify(DB))+'</textarea><button class="btn full mt" onclick="copyBackup()">Salin Cadangan</button><label>Pulihkan dari cadangan</label><textarea id="bk_in" rows="6" placeholder="Tempel cadangan di sini"></textarea><button class="btn gold full mt" onclick="restoreBackup()">Pulihkan Data</button>')}
+function copyBackup(){const t=$("#bk_out");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}toast("Cadangan tersalin")}
+function restoreBackup(){try{const d=JSON.parse($("#bk_in").value);if(!d||!Array.isArray(d.santri))throw 0;DB=Object.assign(seed(),d);save();closeSheet();toast("Data berhasil dipulihkan");viewSantri()}catch(e){toast("Cadangan tidak valid")}}
 let session=null,curSantri=null,loginMode=null,editBlok=false,sanguTab="semua",majelisTab="waktu";
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -192,27 +234,45 @@ function header(title,sub,back){const un=myNotifs().filter(n=>!n.read).length;
  '<button class="iconbtn" onclick="logout()" title="Keluar">⏻</button></div></div>'}
 function initials(n){return n.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase()}
 /* ===== LOGIN ===== */
-function viewLogin(){session=null;app.innerHTML=
+function viewLogin(skipRestore){if(!skipRestore){try{const sv=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
+ if(sv&&sv.role==="admin"){session={role:"admin"};viewSantri();refreshFromServer();return}
+ if(sv&&sv.role==="wali"){const w=DB.walicodes.find(x=>x.code===sv.code);
+  if(w){session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};viewSantri();refreshFromServer();return}}}catch(e){}}
+ session=null;app.innerHTML=
  '<div class="login"><div class="brand"><div class="b1 serif">PPTQ AL IHSAN</div><div class="b2 serif">Terpadu</div><div class="b3">— KLATEN —</div></div>'+
  '<div class="masuk"><b>Masuk ke Aplikasi</b><div>Pilih cara masuk di bawah ini</div></div>'+
  '<div class="loginGrid">'+
  '<button class="loginCard '+(loginMode==="admin"?"sel":"")+'" onclick="pickLogin(\'admin\')"><div class="licon">🛡️</div><h3>Admin</h3><p>Pengurus pondok, kelola santri, setoran, sangu, dan penilaian.</p><span class="btn">Login Admin</span></button>'+
  '<button class="loginCard '+(loginMode==="wali"?"sel":"")+'" onclick="pickLogin(\'wali\')"><div class="licon gold">👨‍👩‍👧</div><h3>Login Wali Santri</h3><p>Masukkan kode wali dari admin, contoh WALI-001.</p><span class="btn gold">Login Wali</span></button></div>'+
  (loginMode?'<div class="loginForm"><label>'+(loginMode==="admin"?"Password Admin":"Kode Wali")+'</label><input id="loginInput" type="'+(loginMode==="admin"?"password":"text")+'" placeholder="'+(loginMode==="admin"?"Masukkan password admin":"Contoh: WALI-001")+'" onkeydown="if(event.key===\'Enter\')doLogin()"><button class="btn '+(loginMode==="wali"?"gold":"")+' full mt" onclick="doLogin()">Masuk</button></div>':"")+
- '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah</div></div>';
+ '<div class="foot">PPTQ Al Ihsan Terpadu • Klaten, Jawa Tengah<br>Versi index 2027.01.01-7</div></div>';
  const i=$("#loginInput");if(i)i.focus()}
 function pickLogin(m){loginMode=m;viewLogin()}
-function doLogin(){const v=$("#loginInput").value.trim();
- if(loginMode==="admin"){if(v!=="berkah123")return toast("Password admin salah");session={role:"admin"};toast("Selamat datang, Admin");return viewSantri()}
+async function doLogin(){const v=$("#loginInput").value.trim();
+ if(loginMode==="admin"){
+  if(v!=="berkah123")return toast("Password admin salah");
+  session={role:"admin"};localStorage.setItem(SESSION_KEY,JSON.stringify({role:"admin"}));
+  toast("Selamat datang, Admin");viewSantri();refreshFromServer();return}
+ toast("Memeriksa kode wali...");
+ try{
+  const d=await rpc("pptq_get_wali",{kode:v});
+  if(d&&Array.isArray(d.santri)&&d.walicodes&&d.walicodes.length){
+   adoptServerData(d);const w=DB.walicodes[0];
+   session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};
+   localStorage.setItem(SESSION_KEY,JSON.stringify({role:"wali",code:w.code}));
+   toast("Selamat datang, "+w.name);viewSantri();return}
+ }catch(e){toast("Gagal terhubung Supabase: "+String(e.message||e).slice(0,80))}
  const w=DB.walicodes.find(x=>x.code.toUpperCase()===v.toUpperCase());
  if(!w)return toast("Kode wali tidak ditemukan");
- session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};toast("Selamat datang, "+w.name);viewSantri()}
-function logout(){loginMode=null;viewLogin()}
+ session={role:"wali",code:w.code,name:w.name,santriIds:w.santriIds.slice()};
+ localStorage.setItem(SESSION_KEY,JSON.stringify({role:"wali",code:w.code}));
+ toast("Selamat datang, "+w.name);viewSantri();refreshFromServer()}
+function logout(){loginMode=null;localStorage.removeItem(SESSION_KEY);viewLogin(true)}
 /* ===== SANTRI ===== */
 function viewSantri(q=""){const list=mySantri().filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));
  app.innerHTML=header("PPTQ Al Ihsan Terpadu",(isAdmin()?"Mode Admin":"Mode Wali • "+session.name))+
  '<div class="page"><div class="search"><input placeholder="🔎 Cari nama santri..." value="'+esc(q)+'" oninput="viewSantri(this.value)"></div>'+
- (isAdmin()?'<button class="btn gold full mb" onclick="formSantri()">＋ Tambah Kartu Santri</button><button class="btn soft full mb" onclick="viewKodeWali()">🔑 Kode Wali ('+DB.walicodes.length+")</button>":"")+
+ (isAdmin()?'<button class="btn gold full mb" onclick="formSantri()">＋ Tambah Kartu Santri</button><button class="btn soft full mb" onclick="viewKodeWali()">🔑 Kode Wali ('+DB.walicodes.length+')</button><button class="btn soft full mb" onclick="viewBackup()">💾 Cadangan Data</button>':"")+
  (list.length?list.map((s,i)=>'<div class="card santri" style="animation-delay:'+(i*0.05)+'s" onclick="openSantri(\''+s.id+'\')"><div class="avatar">'+initials(s.name)+'</div><div class="grow"><div class="nm">'+esc(s.name)+'</div><div class="meta">Kelas '+esc(s.kelas)+" • Wali: "+esc(s.wali)+'</div><span class="chip">'+esc(s.code)+"</span>"+
  (isAdmin()?'<div class="minirow"><button onclick="event.stopPropagation();formSantri(\''+s.id+'\')">✏️ Edit</button><button class="del" onclick="event.stopPropagation();delSantri(\''+s.id+'\')">🗑️ Hapus</button></div>':"")+
  '</div><div class="chev">›</div></div>').join(""):'<div class="empty">Tidak ada santri ditemukan.</div>')+"</div>";
